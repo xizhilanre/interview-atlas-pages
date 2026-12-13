@@ -9,6 +9,21 @@
 .tree summary::-webkit-details-marker{display:none}
 article details+small{margin-top:16px;display:block}
 .lab{background:#f6f8fc;padding:18px 20px;border-radius:12px}.lab .buttons{margin:14px 0 0}.lab button{background:white;font-size:15px}.lab #result:not(:empty){margin-top:14px;border-top:1px solid #dfe4ef;padding-top:14px}.tree a,.toc button{overflow-wrap:anywhere}.tree summary:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #4369f1;outline-offset:2px}.hero h3{text-wrap:balance}
+.tree .branch{margin-bottom:8px}
+.tree .branch a:first-child{font-weight:600}
+.tree .branch .child{width:auto;margin:0 0 0 15px;border-radius:0;border-left:1px solid var(--line);padding:3px 0 3px 13px;color:var(--muted)}
+.tree .branch .child:is(.active,:hover){color:var(--blue);border-color:var(--blue);background:none}
+.tree details,.tree .tools{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.tree .tools{display:none}
+.noteRow,.noteRow div,.shelf{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px}
+.noteRow,.shelf{padding:14px 0;border-bottom:1px solid var(--line)}
+.noteRow b{min-width:126px}
+.noteRow a,.shelf a{font-size:15px}
+.noteRow a:hover,.shelf a:hover{text-decoration:underline;text-underline-offset:4px}
+.shelf{padding-top:0}
+#drawer .tools{display:block}
+#drawer .branch .child{padding-block:7px}
+@media(max-width:650px){.noteRow{display:block}.noteRow div{margin-top:7px;gap:6px 14px}.shelf{display:grid;gap:10px}.tree details{margin-top:10px}}
 </style></head><body>
 <header><div><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" fill="#254fe4"><path d="M1 6l12-5v21L1 27zm14 0 12-5v21l-12 5z"/></svg>简历研习</a><nav></nav><button id="search" aria-label="快捷搜索"></button><a id="download" href="offline.html" download="简历研习.html">离线版</a><button id="menu" aria-label="导航目录"></button></div></header>
 <main></main><dialog id="drawer"></dialog><dialog id="palette"><div class="input"><input type="search" placeholder="搜索经历、项目、技术或问题…" aria-label="搜索"><button onclick="this.closest('dialog').close()">关闭</button></div><div id="hits"></div><footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer></dialog>
@@ -24,7 +39,6 @@ const lessons=[{
  q:['如何区分客户记忆和企业知识？','客户记忆描述某个客户的历史状态。企业知识描述通用规则，例如审批制度。两者都要核对来源和权限。','同一商机的两条纪要互相矛盾时怎么处理？','先比较时间、来源和所指字段。计划签约与预算未批可以同时成立。不能只保留最后一条。']
 }]
 const topics=[['检索与记忆','如何让模型只看到当前任务需要的事实？','先确定访问范围，再查找候选内容。结合关键词和语义匹配排序，最后核对版本、引用和时间。相关并不代表有效。','如果新制度没有命中，宁可提示缺少依据，也不能静默退回已经失效的版本。',[0,1,2,3]]]
-
 lessons.push({
  pain:'早高峰，多家店同时请求昨日经营日报。若消息重发就重新算一遍，店长可能收到两份数字不同的报告。',
  need:'分清三种动作。查订单要即时返回，日报可以排队，补货提醒只提供建议。三者都必须限定店铺和统计时间。',
@@ -107,6 +121,7 @@ const prompts=[
  ['研究数据更新后，读者为什么难以复查旧观点？','怎样保留一个观点从提出到修正的证据？']
 ]
 
+
 const $=s=>document.querySelector(s),main=$('main'),drawer=$('#drawer'),pal=$('#palette'),input=$('input')
 const url=s=>'#'+encodeURIComponent(s),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),clean=s=>s.replace(/^\d+_/,'')
 const paths={search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6',menu:'M3 5h18M3 12h18M3 19h18',cap:'M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7',right:'M9 5l7 7-7 7',job:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0M12 12v3',mail:'M2 5h20v14H2zM2 6l10 8L22 6',tel:'M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5Q4 23 4 3Z',lang:'M2 5h12M8 2v3M4 8q2 6 8 8M12 5Q10 15 3 18m10 3 5-13 5 13m-8-4h6',prize:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-4 1h8'}
@@ -131,8 +146,34 @@ ${many(cv.projects.slice(3),(p,i)=>`<section class="entry"><h2>${p.label}</h2>${
 }
 let key='',stars=[]
 try{stars=JSON.parse(localStorage.getItem('stars')||'[]').map(x=>typeof x==='string'?{k:x,t:docs.find(d=>d.id===x)?.name||x}:x).filter(x=>x?.k&&x.t)}catch{}
-const groups=[...new Set(docs.map(x=>x.group))].sort()
-const tree=()=>`<div class="tree sticky">${link('','返回简历')}<small>实习空间</small>${many(cv.jobs,(j,i)=>link('job'+i,j.company))}<small>项目空间</small>${many(projects,(p,i)=>link('project'+i,p))}<small>技术专题</small>${many(topics,(t,i)=>link('topic'+i,t[0]))}<small>学习资料</small>${link('library','全部笔记 · '+docs.length)}${link('stars','我的收藏 · '+stars.length)}${many(groups,g=>`<details ${key.startsWith(g+'/')?'open':''}><summary>${clean(g)}</summary>${many(docs.filter(d=>d.group===g),d=>link(d.id,esc(d.name)))}</details>`)}</div>`
+
+const shortNames=['客户经营与商机跟进','副店长助手','智能排障','跨境 CRM','Folio 投资研究']
+function tree(){
+ const jobs=many(cv.jobs,(j,i)=>'<div class="branch">'+link('job'+i,j.company)+link('project'+i,shortNames[i],'child')+'</div>')
+ const solo=many(projects.slice(3),(_,i)=>link('project'+(i+3),shortNames[i+3]))
+ const tech=many(topics,(t,i)=>link('topic'+i,t[0]))
+ return '<div class="tree sticky">'+link('','返回简历')+
+ '<small>实习与项目</small>'+jobs+'<small>独立项目</small>'+solo+
+ '<details '+(key.startsWith('topic')?'open':'')+'><summary>技术专题</summary>'+tech+'</details>'+
+ '<div class="tools">'+link('library','笔记索引')+link('stars','我的收藏')+'</div></div>'
+}
+function library(){
+ const used=new Set()
+ function note(d,label){
+   if(!d)return ''
+   used.add(d.id)
+   return link(d.id,esc(label||d.name))
+ }
+ const company=many(cv.jobs,(j,i)=>'<div class="noteRow"><b>'+j.company+'</b><div>'+
+ note(work(i,'02'),'公司研究')+note(work(i),'岗位协作')+note(source(i),shortNames[i])+'</div></div>')
+ const solo=many(projects.slice(3),(_,i)=>note(source(i+3),shortNames[i+3]))
+ const shelf=(title,entries)=>entries?'<h2>'+title+'</h2><div class="shelf">'+entries+'</div>':''
+ const select=prefixes=>many(docs.filter(d=>!used.has(d.id)&&prefixes.some(p=>d.group.startsWith(p))),d=>note(d))
+ const prep=note(docs.find(x=>x.id==='项目说明.md'),'学习指南')+select(['00','05'])
+ const tech=select(['04','06'])+note(docs.find(x=>x.id==='开源对标候选.md'))
+ return '<h1>笔记索引</h1><p class="meta">'+docs.length+' 篇原始笔记</p><h2>实习与项目</h2>'+company+
+ shelf('独立项目',solo)+shelf('简历与面试',prep)+shelf('技术与源码',tech)+shelf('其他笔记',select(['']))
+}
 function job(i){
 const j=cv.jobs[i]
 return `<div class="kicker">实习空间　/　${j.date}</div><h1>${j.company}</h1><p class="lead">${j.position}</p><h2>公司与客户</h2><p>${context[i][0]}</p>${link(work(i,'02').id,i?'公司研究提纲':'公司研究 · 产品体系、客户与交付'+icon('right'),'action')}
@@ -179,7 +220,7 @@ function enhance(a,d){
  })
  a.querySelectorAll('pre code.language-mermaid').forEach(async c=>{let w=document.createElement('div');w.className='diagram';w.textContent=c.textContent;c.parentNode.replaceWith(w);try{await mermaid.run({nodes:[w]})}catch{w.textContent=c.textContent}})
 }
-function list(ds){return '<div class="list">'+many(ds,d=>link(d.id,clean(d.group)+'　'+esc(d.name)))+'</div>'}
+
 function render(){
  key=decodeURIComponent(location.hash.slice(1));drawer.close();pal.close()
  let d=docs.find(x=>x.id===key),m=key.match(/^(job|project|quiz|topic)(\d)(?:-([0-3]))?$/),i=Number(m?.[2]),type=m?.[1],page='',crumb=''
@@ -188,8 +229,8 @@ function render(){
  else if(['project','quiz'].includes(type)&&projects[i]){page=lessons[i]?project(i,type==='quiz',Number(m[3]||0)):source(i).html;crumb=i<3?link('job'+i,cv.jobs[i].company):'项目空间'}
  else if(type==='topic'&&topics[i]){page=topic(i);crumb='技术专题'}
  else if(key==='stars'){page='<h1>我的收藏</h1>'+ (stars.length?'<div class="list">'+many(stars,s=>link(s.k,esc(s.t)))+'</div>':'<p>在学习页点击收藏，即可保存在此浏览器。</p>')}
- else if(key){page='<h1>学习资料</h1>'+many(groups,g=>'<h2>'+clean(g)+'</h2>'+list(docs.filter(x=>x.group===g)))}
- $('nav').innerHTML=link('','个人简历')+link('library','知识库')+link('stars','收藏')
+ else if(key){page=library();crumb='笔记索引'}
+ $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
  main.innerHTML=key?`<div class="layout">${tree()}<article><div class="crumb">${link('','简历')} / ${crumb||'学习资料'}<button id="star">${stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}</button></div>${page}</article><div class="sticky toc"></div></div>`:resume()
  enhance(main,d)
  main.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
@@ -202,7 +243,7 @@ function render(){
  drawer.innerHTML='<button onclick="this.closest(\'dialog\').close()">关闭目录</button>'+$('.toc').outerHTML+tree()
  document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{drawer.close();heads[b.dataset.jump].scrollIntoView()})
  document.querySelectorAll('nav a,.tree a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===url(type==='quiz'?'project'+i:key)))
- if(key==='stars'||key==='library')$('#star').remove();if($('#star'))$('#star').onclick=()=>{stars=stars.filter(s=>s?.k);stars=stars.some(s=>s.k===key)?stars.filter(s=>s.k!==key):[...stars,{k:key,t:$('h1').textContent}];try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}$('#star').textContent=stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏';document.querySelectorAll('.tree a[href="#stars"]').forEach(a=>a.textContent='我的收藏 · '+stars.length)}
+ if(key==='stars'||key==='library')$('#star').remove();if($('#star'))$('#star').onclick=()=>{stars=stars.filter(s=>s?.k);stars=stars.some(s=>s.k===key)?stars.filter(s=>s.k!==key):[...stars,{k:key,t:$('h1').textContent}];try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}$('#star').textContent=stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}
  window.onscroll=()=>{let n=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3?heads.length-1:Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<120));document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',Number(b.dataset.jump)===n))}
  scrollTo(0,0);onscroll()
 }
