@@ -93,6 +93,16 @@ article details+small{margin-top:16px;display:block}
 }
 
 .wsCrumb span{white-space:nowrap}.workspace article{overflow-anchor:none}.wsBar select:focus-visible,.wsHead select:focus-visible{outline:2px solid var(--blue)}
+
+/* Seven-page workspace */
+.wsCrumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wsCrumb #star{margin-left:auto;flex:none;font-size:14px;color:#45516b}
+.wsCrumb #star:hover{color:var(--blue)}
+.wsLeaf[data-read="1"]:after{content:"✓";color:#9aa3b2;font-size:12px;font-weight:600}
+.wsLeaf[aria-current][data-read="1"]:after{color:var(--blue)}
+.pageNav{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin:36px 0 8px;padding:18px 0;border-block:1px solid var(--line);font-size:15px;font-weight:600}
+.pageNav a{color:var(--blue);max-width:48%}
+.pageNav .pageNext{margin-left:auto;text-align:right}
 </style></head><body>
 <header><div><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" fill="#254fe4"><path d="M1 6l12-5v21L1 27zm14 0 12-5v21l-12 5z"/></svg>简历研习</a><nav></nav><button id="search" aria-label="快捷搜索"></button><a id="download" href="offline.html" download="简历研习.html">离线版</a><button id="menu" aria-label="导航目录"></button></div></header>
 <main></main><dialog id="drawer"></dialog><dialog id="palette"><div class="input"><input type="search" placeholder="搜索经历、项目、技术或问题…" aria-label="搜索"><button onclick="this.closest('dialog').close()">关闭</button></div><div id="scope" hidden></div><div id="hits"></div><footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer></dialog>
@@ -287,11 +297,46 @@ function enhance(a,d){
  }
  l.target='_blank';l.rel='noopener noreferrer'
  })
- a.querySelectorAll('pre code.language-mermaid').forEach(async c=>{let w=document.createElement('div');w.className='diagram';w.textContent=c.textContent;c.parentNode.replaceWith(w);try{await mermaid.run({nodes:[w]})}catch{w.textContent=c.textContent}})
+ const jobs=[]
+ a.querySelectorAll('pre code.language-mermaid').forEach(c=>{
+  const source=c.textContent
+  let w=document.createElement('div');w.className='diagram';w.textContent=source;c.parentNode.replaceWith(w)
+  jobs.push(mermaid.run({nodes:[w]}).catch(()=>{w.textContent=source}))
+ })
+ return Promise.all(jobs)
 }
 
 // Modules have stable keys. Original Markdown, job, project and quiz URLs remain valid.
-function createSpace(i){
+function createContentSpace(i){
+ const j=cv.jobs[i],name=j.company,prefix='intern'+i+'/'
+ const items=typeof spaceContent!=='undefined'?spaceContent[i]:null
+ if(!items?.length)return null
+ const order=['job'+i,prefix+'business',prefix+'role','project'+i,prefix+'design',prefix+'value',prefix+'interview']
+ const byId={},pages=[]
+ for(const id of order){
+  const item=items.find(x=>x.id===id)
+  if(!item)return null
+  const p={id,label:item.label,body:DOMPurify.sanitize(item.html),i,name,trail:['project'+i,prefix+'design',prefix+'value'].includes(id)?['项目']:[]}
+  pages.push(p);byId[id]=p
+ }
+ const [intro,business,role,project,design,value,interview]=order.map(id=>byId[id])
+ const aliases={
+  [prefix+'team']:{id:prefix+'role'},
+  [prefix+'needs']:{id:'project'+i},
+  [prefix+'code']:{id:prefix+'design'},
+  [prefix+'intro']:{id:prefix+'interview'}
+ }
+ topics.forEach((t,k)=>{if(t[4].includes(i))aliases[prefix+'topic'+k]={id:prefix+'design',anchor:'topic'+k}})
+ for(let n=0;n<4;n++)aliases['quiz'+i+'-'+n]={id:prefix+'interview',anchor:'quiz'+n}
+ const notes=[['公司研究',work(i,'02'),prefix+'business'],['实习过程',work(i),prefix+'role'],['项目准备',source(i),prefix+'value']]
+ for(const [label,d,host] of notes){
+  if(!d)continue
+  pages.push({id:d.id,label,body:DOMPurify.sanitize(d.html),i,name,doc:d,hidden:true,host,trail:[]})
+ }
+ const nav=[intro,business,role,{label:'项目',symbol:'folder',children:[project,design,value]},interview]
+ return {pages,flow:[intro,business,role,project,design,value,interview],nav,intro,name,i,aliases}
+}
+function createLegacySpace(i){
  const j=cv.jobs[i],l=lessons[i],c=context[i],name=j.company,projectKey='project'+i
  const groups=[],pages=[],prefix='intern'+i+'/'
  function group(label,symbol,parent){
@@ -338,15 +383,29 @@ function createSpace(i){
  })
  return {pages,groups,intro,name,i}
 }
-
+function createSpace(i){
+ const custom=createContentSpace(i)
+ return custom||createLegacySpace(i)
+}
 const spaces=cv.jobs.map((_,i)=>createSpace(i))
 const modules=new Map(spaces.flatMap(s=>s.pages.map(p=>[p.id,p])))
+const spaceAliases={}
+for(const s of spaces)Object.assign(spaceAliases,s.aliases||{})
+function resolveWorkspaceKey(k){
+ if(modules.has(k))return {page:modules.get(k)}
+ const a=spaceAliases[k]
+ if(a&&modules.get(a.id))return {page:modules.get(a.id),anchor:a.anchor,source:k}
+ return null
+}
 const storeKey='atlas.workspace.v1'
 let progress={};try{progress=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
 let active=null,scope=null,saveTimer,stopRestoring=()=>{}
 function remember(){try{localStorage.setItem(storeKey,JSON.stringify(progress))}catch{}}
 function stateOf(i){return progress[i]??={open:{},read:{},recent:[],side:0}}
-function lastOf(i){return modules.get(stateOf(i).last)?.id||'job'+i}
+function lastOf(i){
+ const k=stateOf(i).last,a=spaceAliases[k]
+ return modules.get(a?.id||k)?.id||'job'+i
+}
 function savePosition(){
  if(!active)return
  const s=stateOf(active.i),a=$('.workspace article')
@@ -366,15 +425,22 @@ if('scrollRestoration' in history)history.scrollRestoration='manual'
 Object.assign(paths,{building:'M3 21h18M5 21V4h10v17m0-12h4v12M9 8h2m-2 4h2m-2 4h2',folder:'M2 5h7l3 3h10v12H2z',book:'M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 0-5-2-10 0zM12 6v14',talk:'M3 4h18v13H9l-6 4zM7 9h10m-10 4h6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'})
 function navSpace(s){
  const state=stateOf(s.i)
+ const head=`<div class="wsHead"><small>实习工作空间</small><label>${icon('building')}<select aria-label="切换实习">${many(spaces,x=>`<option value="${x.i}" ${x===s?'selected':''}>${x.name}</option>`)}</select></label>
+ <button data-local>${icon('search',16)}搜索本实习</button></div>`
+ const recent=`<details data-folder="最近浏览" ${state.open['最近浏览']?'open':''}><summary>${icon('right',13)}${icon('clock',17)}最近浏览</summary><div class="recent"></div></details>`
+ const bottom=`<div class="wsBottom">${link('stars','我的收藏')}${link('','返回简历')}</div>`
+ if(s.nav){
+  const item=x=>x.children
+   ?`<details data-folder="${x.label}" ${state.open[x.label]??true?'open':''}><summary>${icon('right',13)}${x.symbol?icon(x.symbol,17):''}${x.label}</summary><div>${many(x.children,item)}</div></details>`
+   :link(x.id,esc(x.label),'wsLeaf')
+  return head+many(s.nav,item)+recent+bottom
+ }
  function branch(g){
   if(!g.children)return link(g.id,esc(g.label),'wsLeaf')
   const open=state.open[g.id]??(g.parent||g.label==='项目管理')
   return `<details data-folder="${g.id}" ${open?'open':''}><summary>${icon('right',13)}${g.symbol?icon(g.symbol,17):''}${g.label}</summary><div>${many(g.children,branch)}</div></details>`
  }
- return `<div class="wsHead"><small>实习工作空间</small><label>${icon('building')}<select aria-label="切换实习">${many(spaces,x=>`<option value="${x.i}" ${x===s?'selected':''}>${x.name}</option>`)}</select></label>
- <button data-local>${icon('search',16)}搜索本实习</button></div>${branch(s.intro)}${many(s.groups,branch)}
- <details data-folder="最近浏览" ${state.open['最近浏览']?'open':''}><summary>${icon('right',13)}${icon('clock',17)}最近浏览</summary><div class="recent"></div></details>
- <div class="wsBottom">${link('stars','我的收藏')}${link('','返回简历')}</div>`
+ return head+branch(s.intro)+many(s.groups,branch)+recent+bottom
 }
 function buildShell(s){
  main.innerHTML=`<div class="workspace"><aside class="wsSide">${navSpace(s)}</aside><article></article><aside class="toc sticky"></aside></div>`
@@ -389,7 +455,112 @@ function buildShell(s){
    remember()
  })
 }
-function showSpace(p){
+function openAnchor(root,id){
+ if(!root||!id)return
+ const el=root.querySelector('[id="'+id+'"]')
+ if(!el)return
+ if(/^quiz\d+$/.test(id)){
+  const answer=el.nextElementSibling
+  if(answer?.tagName==='DETAILS')answer.open=true
+ }
+ let d=el.closest('details')
+ while(d){d.open=true;d=d.parentElement?.closest('details')}
+ requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))
+}
+function showContentSpace(p,anchor,sourceKey){
+ const s=spaces[p.i],state=stateOf(p.i),fresh=active?.i!==p.i
+ if(fresh)buildShell(s)
+ active=p
+ const old=sourceKey&&state.read[sourceKey]
+ if(old&&!state.read[p.id])state.read[p.id]={...old}
+ const r=state.read[p.id]??={}
+ state.last=p.host||p.id
+ state.recent=[p.id,...state.recent.filter(k=>k!==p.id&&modules.has(k))].slice(0,6)
+ const a=$('.workspace article'),side=$('.wsSide')
+ const crumb=[link(s.intro.id,s.name),...(p.trail||[]),'<span>'+p.label+'</span>'].join(' / ')
+ a.innerHTML=`<div class="wsCrumb">${crumb}<button id="star"></button></div>${p.body}`
+ const rendering=enhance(a,p.doc)
+ const idx=s.flow.indexOf(p),prev=s.flow[idx-1],next=s.flow[idx+1]
+ if(idx>=0&&(prev||next))a.insertAdjacentHTML('beforeend',`<div class="pageNav">${prev?link(prev.id,'← 上一节　'+prev.label):''}${next?link(next.id,'下一节　'+next.label+' →','pageNext'):''}</div>`)
+ const title=s.name+' · '+p.label
+ document.title=title
+ const star=$('#star'),starKey=p.id
+ function starText(){star.textContent=stars.some(x=>x.k===starKey)?'★ 已收藏':'☆ 收藏'}
+ starText()
+ star.onclick=()=>{
+   stars=stars.some(x=>x.k===starKey)?stars.filter(x=>x.k!==starKey):[...stars,{k:starKey,t:title}]
+   try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}
+   starText()
+ }
+ r.seen=r.seen||Date.now()
+ document.querySelectorAll('.wsLeaf').forEach(x=>{
+   const id=decodeURIComponent(x.hash.slice(1))
+   x.dataset.read=state.read[id]?.seen?'1':''
+   if(id===p.id)x.setAttribute('aria-current','page')
+   else x.removeAttribute('aria-current')
+ })
+ document.querySelectorAll('.recent').forEach(x=>x.innerHTML=many(state.recent,id=>link(id,modules.get(id).label,'recentLink')))
+ if(fresh)side.scrollTop=state.side
+ const current=side.querySelector('[aria-current]')
+ if(current){
+   const bounds=current.getBoundingClientRect(),panel=side.getBoundingClientRect()
+   if(bounds.top<panel.top||bounds.bottom>panel.bottom)side.scrollTop+=bounds.top-panel.top-panel.height/2
+ }
+ a.querySelectorAll('details').forEach((el,n)=>{el.open=!!r.expanded?.[n]})
+ const heads=[...a.querySelectorAll('h2')]
+ const toc=heads.length>1?'<small>本页目录</small>'+many(heads,(h,k)=>'<button data-jump="'+k+'">'+esc(h.textContent)+'</button>'):''
+ document.querySelectorAll('.toc').forEach(x=>x.innerHTML=toc)
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{drawer.close();heads[b.dataset.jump].scrollIntoView()})
+ window.onscroll=()=>{
+   const n=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3?heads.length-1:Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<120))
+   document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',+b.dataset.jump===n))
+   clearTimeout(saveTimer);saveTimer=setTimeout(savePosition,180)
+ }
+ if(anchor){
+  const el=a.querySelector('[id="'+anchor+'"]')
+  let cancelled=false
+  openAnchor(a,anchor)
+  if(el){
+   rendering.then(()=>{if(!cancelled&&active===p&&document.contains(el))openAnchor(a,anchor)})
+   const events=['wheel','pointerdown','touchstart','keydown','click']
+   const observer=new ResizeObserver(()=>{if(active===p&&document.contains(el))el.scrollIntoView({block:'start'})})
+   const finish=()=>{
+     cancelled=true
+     observer.disconnect()
+     events.forEach(k=>window.removeEventListener(k,finish,true))
+     clearTimeout(timer)
+   }
+   const timer=setTimeout(finish,4500)
+   events.forEach(k=>window.addEventListener(k,finish,true))
+   observer.observe(a)
+   stopRestoring=finish
+  }
+ }
+ else {
+   const target=r.y||0,head=heads[r.section],offset=r.offset
+   const align=()=>{
+     if(active!==p)return
+     const delta=head?head.getBoundingClientRect().top-offset:target-scrollY
+     if(Math.abs(delta)>1)scrollBy(0,delta)
+   }
+   align();window.onscroll()
+   if(target&&a.querySelector('.diagram')){
+     const events=['wheel','pointerdown','touchstart','keydown']
+     const observer=new ResizeObserver(align)
+     const finish=()=>{
+       observer.disconnect()
+       events.forEach(k=>window.removeEventListener(k,finish,true))
+       clearTimeout(timer)
+     }
+     const timer=setTimeout(finish,4500)
+     events.forEach(k=>window.addEventListener(k,finish,true))
+     observer.observe(a)
+     stopRestoring=finish
+   }
+ }
+ remember()
+}
+function showLegacySpace(p){
  const s=spaces[p.i],state=stateOf(p.i),fresh=active?.i!==p.i
  if(fresh)buildShell(s)
  active=p
@@ -454,7 +625,6 @@ function showSpace(p){
    clearTimeout(saveTimer);saveTimer=setTimeout(savePosition,180)
  }
  const target=r.y||0,anchor=heads[r.section],offset=r.offset
-
  const align=()=>{
    if(active!==p)return
    const delta=anchor?anchor.getBoundingClientRect().top-offset:target-scrollY
@@ -476,6 +646,10 @@ function showSpace(p){
  }
  remember()
 }
+function showSpace(p,anchor,sourceKey){
+ if(spaces[p.i].nav)return showContentSpace(p,anchor,sourceKey)
+ return showLegacySpace(p)
+}
 function openSearch(i=null){
  scope=i;drawer.close()
  $('#scope').hidden=!active
@@ -488,10 +662,13 @@ function render(){
  stopRestoring();clearTimeout(saveTimer)
  savePosition()
  key=decodeURIComponent(location.hash.slice(1));drawer.close();pal.close()
- const spacePage=modules.get(key)
- document.body.classList.toggle('inside',!!spacePage)
+ const target=resolveWorkspaceKey(key)
+ document.body.classList.toggle('inside',!!target)
  $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
- if(spacePage){showSpace(spacePage);return}
+ if(target){
+   if(target.page===active&&target.anchor){openAnchor($('.workspace article'),target.anchor);return}
+   showSpace(target.page,target.anchor,target.source);return
+ }
  active=null
  let d=docs.find(x=>x.id===key),m=key.match(/^(job|project|quiz|topic)(\d)(?:-([0-3]))?$/),i=Number(m?.[2]),type=m?.[1],page='',crumb=''
  if(d){page=DOMPurify.sanitize(d.html);if(!/<h1[ >]/i.test(page))page='<h1>'+esc(d.name)+'</h1>'+page;const k=cv.jobs.findIndex(j=>j.company===d.name),p=projects.indexOf(d.name);crumb=k>=0?link('job'+k,d.name):p>=0?link('project'+p,projects[p]):link('library',clean(d.group))}
@@ -518,7 +695,7 @@ function render(){
  window.onscroll=()=>{let n=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3?heads.length-1:Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<120));document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',Number(b.dataset.jump)===n))}
  scrollTo(0,0);onscroll()
 }
-const index=[['','个人简历','首页',cv.intro+cv.skills],...cv.jobs.map((j,i)=>['job'+i,j.company,'实习',j.role]),...cv.projects.map((p,i)=>['project'+i,p.title,'项目',JSON.stringify([p,lessons[i]])]),...topics.map((t,i)=>['topic'+i,t[0],'专题',t.join(' ')]),...lessons.flatMap((_,i)=>questions(i).map((q,n)=>['quiz'+i+'-'+n,q[1],projects[i].slice(0,5),q.join(' ')])),...docs.map(d=>[d.id,d.name,clean(d.group),d.html])]
+const index=[['','个人简历','首页',cv.intro+cv.skills],...cv.jobs.map((j,i)=>['job'+i,j.company,'实习',j.role]),...cv.projects.map((p,i)=>['project'+i,p.title,'项目',JSON.stringify([p,lessons[i]])]),...topics.map((t,i)=>['topic'+i,t[0],'专题',t.join(' ')]),...lessons.flatMap((_,i)=>(typeof spaceContent!=='undefined'&&spaceContent[i]?.length===7)?[]:questions(i).map((q,n)=>[i<3?'quiz'+i+'-'+n:'project'+i,q[1],projects[i].slice(0,5),q.join(' ')])),...docs.map(d=>[d.id,d.name,clean(d.group),d.html])]
 const localIndex=[...modules.values()].map(p=>[p.id,p.question||(p.id==='project'+p.i?cv.jobs[p.i].title:p.label),p.name,p.body.split('<h2>其他项目如何处理？')[0]+' '+(p.parent?.label||'')])
 let pick=0
 function filter(){let q=input.value.trim().toLowerCase();pick=0;$('#scope').querySelectorAll('button').forEach(b=>b.classList.toggle('active',(scope===null)===(b.dataset.range==='all')))
