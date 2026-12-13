@@ -227,12 +227,14 @@ let key='',stars=[]
 try{stars=JSON.parse(localStorage.getItem('stars')||'[]').map(x=>typeof x==='string'?{k:x,t:docs.find(d=>d.id===x)?.name||x}:x).filter(x=>x?.k&&x.t)}catch{}
 
 const shortNames=['客户经营与商机跟进','副店长助手','智能排障','跨境 CRM','Folio 投资研究']
+const agentIndex='07_Agent工程/00_学习路径与三板斧.md'
 function tree(){
  const jobs=many(cv.jobs,(j,i)=>'<div class="branch">'+link('job'+i,j.company)+link('project'+i,shortNames[i],'child')+'</div>')
  const solo=many(projects.slice(3),(_,i)=>link('project'+(i+3),shortNames[i+3]))
  const tech=many(topics,(t,i)=>link('topic'+i,t[0]))
  return '<div class="tree sticky">'+link('','返回简历')+
  '<small>实习与项目</small>'+jobs+'<small>独立项目</small>'+solo+
+ '<small>Agent 工程</small>'+link(agentIndex,'学习路径与三板斧')+
  '<details '+(key.startsWith('topic')?'open':'')+'><summary>技术专题</summary>'+tech+'</details>'+
  '<div class="tools">'+link('library','笔记索引')+link('stars','我的收藏')+'</div></div>'
 }
@@ -247,11 +249,12 @@ function library(){
  note(work(i,'02'),'公司研究')+note(work(i),'岗位协作')+note(source(i),shortNames[i])+'</div></div>')
  const solo=many(projects.slice(3),(_,i)=>note(source(i+3),shortNames[i+3]))
  const shelf=(title,entries)=>entries?'<h2>'+title+'</h2><div class="shelf">'+entries+'</div>':''
- const select=prefixes=>many(docs.filter(d=>!used.has(d.id)&&prefixes.some(p=>d.group.startsWith(p))),d=>note(d))
+ const select=prefixes=>many(docs.filter(d=>!used.has(d.id)&&prefixes.some(p=>d.group.startsWith(p))),d=>note(d,clean(d.name)))
  const prep=note(docs.find(x=>x.id==='项目说明.md'),'学习指南')+select(['00','05'])
+ const agent=select(['07_Agent工程'])
  const tech=select(['04','06'])+note(docs.find(x=>x.id==='开源对标候选.md'))
  return '<h1>笔记索引</h1><p class="meta">'+docs.length+' 篇原始笔记</p><h2>实习与项目</h2>'+company+
- shelf('独立项目',solo)+shelf('简历与面试',prep)+shelf('技术与源码',tech)+shelf('其他笔记',select(['']))
+ shelf('独立项目',solo)+shelf('Agent 工程',agent)+shelf('简历与面试',prep)+shelf('技术与源码',tech)+shelf('其他笔记',select(['']))
 }
 function job(i){
 const j=cv.jobs[i]
@@ -428,7 +431,7 @@ function navSpace(s){
  const head=`<div class="wsHead"><small>实习工作空间</small><label>${icon('building')}<select aria-label="切换实习">${many(spaces,x=>`<option value="${x.i}" ${x===s?'selected':''}>${x.name}</option>`)}</select></label>
  <button data-local>${icon('search',16)}搜索本实习</button></div>`
  const recent=`<details data-folder="最近浏览" ${state.open['最近浏览']?'open':''}><summary>${icon('right',13)}${icon('clock',17)}最近浏览</summary><div class="recent"></div></details>`
- const bottom=`<div class="wsBottom">${link('stars','我的收藏')}${link('','返回简历')}</div>`
+ const bottom=`<div class="wsBottom">${link(agentIndex,'Agent 工程')}${link('stars','我的收藏')}${link('','返回简历')}</div>`
  if(s.nav){
   const item=x=>x.children
    ?`<details data-folder="${x.label}" ${state.open[x.label]??true?'open':''}><summary>${icon('right',13)}${x.symbol?icon(x.symbol,17):''}${x.label}</summary><div>${many(x.children,item)}</div></details>`
@@ -664,7 +667,7 @@ function render(){
  key=decodeURIComponent(location.hash.slice(1));drawer.close();pal.close()
  const target=resolveWorkspaceKey(key)
  document.body.classList.toggle('inside',!!target)
- $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
+ $('nav').innerHTML=link('','个人简历')+link(agentIndex,'Agent 工程')+link('library','笔记索引')+link('stars','收藏')
  if(target){
    if(target.page===active&&target.anchor){openAnchor($('.workspace article'),target.anchor);return}
    showSpace(target.page,target.anchor,target.source);return
@@ -677,7 +680,7 @@ function render(){
  else if(type==='topic'&&topics[i]){page=topic(i);crumb='技术专题'}
  else if(key==='stars'){page='<h1>我的收藏</h1>'+ (stars.length?'<div class="list">'+many(stars,s=>link(s.k,esc(s.t)))+'</div>':'<p>在学习页点击收藏，即可保存在此浏览器。</p>')}
  else if(key){page=library();crumb='笔记索引'}
- $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
+ $('nav').innerHTML=link('','个人简历')+link(agentIndex,'Agent 工程')+link('library','笔记索引')+link('stars','收藏')
  main.innerHTML=key?`<div class="layout">${tree()}<article><div class="crumb">${link('','简历')} / ${crumb||'学习资料'}<button id="star">${stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}</button></div>${page}</article><div class="sticky toc"></div></div>`:resume()
  enhance(main,d)
  if(!key)cv.jobs.forEach((j,k)=>main.querySelectorAll('a[href="#job'+k+'"]').forEach(a=>a.href=url(lastOf(k))))
