@@ -24,9 +24,78 @@ article details+small{margin-top:16px;display:block}
 #drawer .tools{display:block}
 #drawer .branch .child{padding-block:7px}
 @media(max-width:650px){.noteRow{display:block}.noteRow div{margin-top:7px;gap:6px 14px}.shelf{display:grid;gap:10px}.tree details{margin-top:10px}}
+
+/* Internship workspace. The resume and standalone projects retain their original layout. */
+.inside header>div{max-width:none;padding:0 26px}
+.workspace{display:grid;grid-template-columns:265px minmax(0,1fr) 210px;align-items:start;max-width:1760px;margin:auto}
+.wsSide,.wsMobile{color:#424852;font-size:14px}
+.wsSide{background:#f7f8fa;position:sticky;top:66px;height:calc(100dvh - 66px);padding:22px 13px 40px;overflow:auto;border-right:1px solid var(--line);overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d7dce4 transparent}
+.wsHead small{font-size:12px;font-weight:600;letter-spacing:.1em;margin:0 10px}
+.wsHead label,.wsHead button,.wsLeaf,.workspace summary,.wsMobile summary,.recentLink,.wsBottom a{display:flex;align-items:center;gap:8px}
+.wsHead select,#study{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:0}
+.wsHead select{flex:1;font-weight:650;font-size:16px}
+.wsHead label{margin:6px 0 12px;padding:6px 9px;color:#151922}
+.wsHead label:hover,.wsLeaf:hover,.recentLink:hover,.wsBottom a:hover,.wsSide summary:hover,.wsMobile summary:hover{background:#eaecf0;color:#161921;border-radius:7px}
+.wsHead button{font-size:14px;color:#626b79;text-align:left;width:100%;padding:7px 10px;border:1px solid #e0e3ea;background:#fff;border-radius:8px;margin-bottom:16px}
+.wsHead button:hover{border-color:#9faccc}
+.wsSide details,.wsMobile details{border:0;padding:0;margin:3px 0}
+.wsSide summary,.wsMobile summary{list-style:none;cursor:pointer;font-weight:550;line-height:1.55;padding:8px 6px}
+.wsSide summary::-webkit-details-marker,.wsMobile summary::-webkit-details-marker{display:none}
+.wsSide summary svg,.wsMobile summary svg{color:#6b7382}
+:is(.wsSide,.wsMobile) details[open]>summary svg:first-child{transform:rotate(90deg)}
+:is(.wsSide,.wsMobile) details>div{margin:2px 0 5px 13px;border-left:1px solid #dde1e7;padding-left:6px}
+.wsLeaf,.recentLink,.wsBottom a{padding:7px 10px;border-radius:6px;line-height:1.55;margin:2px 0;justify-content:space-between}
+.wsLeaf[aria-current]{background:#e5e9f4;font-weight:650;color:#2245b8}
+.wsLeaf[data-level="1"]:after{content:"";width:7px;height:7px;background:#d69419;border-radius:50%;flex:none}
+.wsLeaf[data-level="2"]:after{content:"✓";color:#0b8065;font-weight:700}
+.wsBottom{margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.workspace article{width:min(100%,844px);padding:32px clamp(26px,4vw,58px) 90px;margin:0 auto;animation:none}
+.workspace article h1{font-size:clamp(26px,2.35vw,36px);line-height:1.4;letter-spacing:-.035em}
+.workspace article h2{font-size:21px;margin:32px 0 13px}
+.workspace article p{line-height:1.95}
+.workspace article summary{display:list-item}
+.workspace>.toc{padding:8px 16px 0 0}
+.wsCrumb{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.65}
+.wsCrumb a{color:#48536a}
+.wsCrumb a:hover{text-decoration:underline}
+.wsBar{display:flex;align-items:center;gap:14px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:28px;font-size:14px}
+.wsBar .mode{margin:0;margin-right:auto}
+#study{font-size:14px;color:#4d586b}
+.wsBar #star{color:#45516b}
+.wsBar #star:hover{color:var(--blue)}
+.wsTag{display:inline-block;padding:3px 11px;background:#f1f5ff;border-radius:7px;margin:0 8px 8px 0;font-size:14px}
+.origin{display:block;margin:10px 0 20px}
+#scope:not([hidden]){display:flex;gap:8px;padding:10px 16px 0;font-size:14px}
+#scope button{padding:3px 10px;border-radius:6px}
+#scope .active{background:#eff3ff}
+.inside #drawer{background:#f7f8fa}
+.wsMobile{margin-top:20px}
+@media(max-width:1150px){
+.workspace{grid-template-columns:240px minmax(0,1fr)}
+.workspace>.toc{display:none}
+.inside #menu{display:block}
+}
+@media(max-width:850px){
+.wsSide{top:58px;height:calc(100dvh - 58px)}
+.workspace{grid-template-columns:214px minmax(0,1fr)}
+.workspace article{padding:24px 22px 70px}
+.inside header>div{padding:0 18px}
+}
+@media(max-width:730px){
+.workspace{display:block}
+.wsSide{display:none}
+.workspace article{padding:18px 5% 65px}
+.wsBar{gap:8px;padding-bottom:14px;margin-bottom:23px;flex-wrap:wrap}
+.wsBar .mode a{padding:5px 9px}
+.wsCrumb{font-size:13px}
+.wsMobile .wsLeaf,.wsMobile summary{padding-block:10px}
+.workspace .wsBar #star{font-size:13px}
+}
+
+.wsCrumb span{white-space:nowrap}.workspace article{overflow-anchor:none}.wsBar select:focus-visible,.wsHead select:focus-visible{outline:2px solid var(--blue)}
 </style></head><body>
 <header><div><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" fill="#254fe4"><path d="M1 6l12-5v21L1 27zm14 0 12-5v21l-12 5z"/></svg>简历研习</a><nav></nav><button id="search" aria-label="快捷搜索"></button><a id="download" href="offline.html" download="简历研习.html">离线版</a><button id="menu" aria-label="导航目录"></button></div></header>
-<main></main><dialog id="drawer"></dialog><dialog id="palette"><div class="input"><input type="search" placeholder="搜索经历、项目、技术或问题…" aria-label="搜索"><button onclick="this.closest('dialog').close()">关闭</button></div><div id="hits"></div><footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer></dialog>
+<main></main><dialog id="drawer"></dialog><dialog id="palette"><div class="input"><input type="search" placeholder="搜索经历、项目、技术或问题…" aria-label="搜索"><button onclick="this.closest('dialog').close()">关闭</button></div><div id="scope" hidden></div><div id="hits"></div><footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer></dialog>
 <script src="content.js"></script><script src="purify.js"></script><script src="mermaid.js"></script><script>const projects=['企业客户经营与商机跟进','副店长助手','基于证据驱动的智能排障','跨境客户经营','开源投资研究']
 const lessons=[{
  pain:'明天拜访客户，先确认预算还是推动签约？两周前的纪要说计划本月签约，昨天的记录却显示预算还没审批。销售需要看到时间与依据，才能判断计划是否可行。',
@@ -221,8 +290,209 @@ function enhance(a,d){
  a.querySelectorAll('pre code.language-mermaid').forEach(async c=>{let w=document.createElement('div');w.className='diagram';w.textContent=c.textContent;c.parentNode.replaceWith(w);try{await mermaid.run({nodes:[w]})}catch{w.textContent=c.textContent}})
 }
 
+// Modules have stable keys. Original Markdown, job, project and quiz URLs remain valid.
+function createSpace(i){
+ const j=cv.jobs[i],l=lessons[i],c=context[i],name=j.company,projectKey='project'+i
+ const groups=[],pages=[],prefix='intern'+i+'/'
+ function group(label,symbol,parent){
+   const g={label,symbol,parent,children:[],id:label}
+   ;(parent?parent.children:groups).push(g)
+   return g
+ }
+ function add(parent,id,label,body,extra={}){
+   const page={parent,id,label,body,i,name,...extra}
+   if(parent)parent.children.push(page)
+   pages.push(page)
+   return page
+ }
+ function note(g,d,label){add(g,d.id,label,DOMPurify.sanitize(d.html),{doc:d})}
+ const business=group('公司与业务','building'),role=group('岗位与职责','job')
+ const projectGroup=group('项目管理','folder'),sub=group(shortNames[i],'',projectGroup)
+ const tech=group('技术专题','book'),interview=group('面试准备','talk')
+ const lesson=(title,body)=>`<h1>${title}</h1><small class="origin">教学推演 · ${shortNames[i]}</small>${body}`
+ const h=(t,s)=>`<h2>${t}</h2><p>${s}</p>`
+ const intro=add(null,'job'+i,'实习概览',job(i).replace('进入项目空间','阅读项目概览'))
+ add(business,prefix+'business','业务与用户',`<h1>业务与用户</h1><p class="lead">${c[0]}</p>${h('用户要解决什么问题？',l.pain)}${h('产品如何回应？',j.desc)}<small>场景为教学示例，项目简介取自简历。</small>`)
+ note(business,work(i,'02'),i===0?'公司研究与组织':'公司研究提纲')
+ add(role,prefix+'role','岗位定位',`<h1>${j.position.split(' · ').at(-1)}</h1><p class="meta">${j.position.split(' · ')[0]}　·　${j.date}</p><h2>工作范围</h2><p>${j.role}</p><h2>个人职责与成果</h2>${items(j)}`)
+ add(role,prefix+'team','协作与交付',lesson('协作与交付',`<p>${c[1]}</p>${steps(c[2])}${h('交付前怎么验证？',l.value)}<blockquote>${l.test}，谁能确认结果？<details><summary>对照处理建议</summary>${l.answer}</details></blockquote>`))
+ note(role,work(i),i?'岗位核对清单':'拜访准备案例')
+ add(sub,projectKey,'项目概览',`<h1>${j.title}</h1><p class="lead">${j.desc}</p><small>以上摘自简历，下方为教学场景。</small>${h('业务痛点',l.pain)}${h('方案目标',l.need)}<h2>从输入到结果</h2>${steps(l.flow)}`)
+ const trial=`<div class="lab"><b>${lab[i][0]}</b><div class="buttons"><button data-case="1">${lab[i][1]}</button><button data-case="0">${lab[i][3]}</button></div><div aria-live="polite" id="result"></div></div>`
+ add(sub,prefix+'needs','需求与方案',lesson('需求与方案',h('业务场景',l.pain)+h('划定功能边界',l.need)+'<h2>切换场景检验方案</h2>'+trial))
+ add(sub,prefix+'design','系统架构',lesson('系统架构',`<h2>模块与数据流</h2>${steps(l.flow)}${h('关键约束',l.design)}${h('异常分支 · '+l.test,l.answer)}`))
+ const related=topics.map((t,k)=>t[4].includes(i)?link(prefix+'topic'+k,t[0],'wsTag'):'').join('')
+ add(sub,prefix+'code','核心实现',lesson('核心实现',`<p>${l.design}</p><h2>${snippets[i][0]}</h2><pre><code>${esc(snippets[i][1])}</code></pre><p>${snippets[i][2]}</p>${h('设计取舍',l.trade)}<h2>延伸阅读</h2>${related}`))
+ add(sub,prefix+'value','项目价值与验证',lesson('项目价值与验证',h('如何衡量结果？',l.value)+'<h2>简历贡献对照</h2>'+items(j)))
+ note(sub,source(i),'项目核对清单')
+ topics.forEach(([title,q,why,example,ids],k)=>{
+   if(!ids.includes(i))return
+   const peers=ids.filter(n=>n!==i).map(n=>`<details><summary>${shortNames[n]}</summary><p>${compare[k][n]}</p>${link('project'+n,'查看对应项目')}</details>`).join('')
+   add(tech,prefix+'topic'+k,title,`<h1>${title}</h1>${h(q,why)}${h('在'+shortNames[i]+'中的应用',compare[k][i])}<blockquote>${example}</blockquote><h2>其他项目如何处理？</h2>${peers}`)
+ })
+ add(interview,prefix+'intro','实习与项目介绍',`<h1>实习与项目介绍</h1><p class="lead">先用 30 秒说清岗位，再用两分钟介绍项目。下面的提纲只使用简历原文。</p>${h('岗位 · '+j.position,j.role)}${h('项目 · '+j.title,j.desc)}<h2>选一项贡献展开</h2>${many(j.items,x=>{let [a,b]=x.split('</strong> ');return '<details><summary>'+a+'</strong></summary>'+x.slice(a.length+9).trim()+'</details>'})}`)
+ const quiz=questions(i)
+ quiz.forEach((q,n)=>{
+  const buttons=`<div class="buttons">${n?link('quiz'+i+'-'+(n-1),'上一题'):''}${n<quiz.length-1?link('quiz'+i+'-'+(n+1),'下一题','primary'):link(prefix+'intro','结束练习','primary')}</div>`
+  add(interview,'quiz'+i+'-'+n,q[0],`<small>${q[0]}　·　${n+1} / ${quiz.length}</small><h1>${q[1]}</h1><p class="meta">先独立作答，再查看教学参考。</p><details><summary>查看参考回答</summary><p>${q[2]}</p><details><summary>深度追问 · ${q[3]}</summary><p>${q[4]}</p></details></details>${buttons}`,{quiz:true,question:q[1]})
+ })
+ return {pages,groups,intro,name,i}
+}
+
+const spaces=cv.jobs.map((_,i)=>createSpace(i))
+const modules=new Map(spaces.flatMap(s=>s.pages.map(p=>[p.id,p])))
+const storeKey='atlas.workspace.v1'
+let progress={};try{progress=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
+let active=null,scope=null,saveTimer,stopRestoring=()=>{}
+function remember(){try{localStorage.setItem(storeKey,JSON.stringify(progress))}catch{}}
+function stateOf(i){return progress[i]??={open:{},read:{},recent:[],side:0}}
+function lastOf(i){return modules.get(stateOf(i).last)?.id||'job'+i}
+function savePosition(){
+ if(!active)return
+ const s=stateOf(active.i),a=$('.workspace article')
+ if(!a)return
+ const r=s.read[active.id]??={}
+ r.y=scrollY
+ const sections=[...a.querySelectorAll('h2')]
+ r.section=sections.findLastIndex(h=>h.getBoundingClientRect().top<=124)
+ r.offset=r.section<0?0:sections[r.section].getBoundingClientRect().top
+ if(!active.quiz)r.expanded=[...a.querySelectorAll('details')].map(el=>el.open)
+ r.choice=a.querySelector('[data-case].active')?.dataset.case
+ if($('.wsSide').offsetWidth)s.side=$('.wsSide').scrollTop
+ remember()
+}
+window.addEventListener('pagehide',savePosition)
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+Object.assign(paths,{building:'M3 21h18M5 21V4h10v17m0-12h4v12M9 8h2m-2 4h2m-2 4h2',folder:'M2 5h7l3 3h10v12H2z',book:'M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 0-5-2-10 0zM12 6v14',talk:'M3 4h18v13H9l-6 4zM7 9h10m-10 4h6',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'})
+function navSpace(s){
+ const state=stateOf(s.i)
+ function branch(g){
+  if(!g.children)return link(g.id,esc(g.label),'wsLeaf')
+  const open=state.open[g.id]??(g.parent||g.label==='项目管理')
+  return `<details data-folder="${g.id}" ${open?'open':''}><summary>${icon('right',13)}${g.symbol?icon(g.symbol,17):''}${g.label}</summary><div>${many(g.children,branch)}</div></details>`
+ }
+ return `<div class="wsHead"><small>实习工作空间</small><label>${icon('building')}<select aria-label="切换实习">${many(spaces,x=>`<option value="${x.i}" ${x===s?'selected':''}>${x.name}</option>`)}</select></label>
+ <button data-local>${icon('search',16)}搜索本实习</button></div>${branch(s.intro)}${many(s.groups,branch)}
+ <details data-folder="最近浏览" ${state.open['最近浏览']?'open':''}><summary>${icon('right',13)}${icon('clock',17)}最近浏览</summary><div class="recent"></div></details>
+ <div class="wsBottom">${link('stars','我的收藏')}${link('','返回简历')}</div>`
+}
+function buildShell(s){
+ main.innerHTML=`<div class="workspace"><aside class="wsSide">${navSpace(s)}</aside><article></article><aside class="toc sticky"></aside></div>`
+ drawer.innerHTML='<button data-close>关闭目录</button><div class="wsMobile">'+navSpace(s)+'</div><div class="toc"></div>'
+ drawer.querySelector('[data-close]').onclick=()=>drawer.close()
+ document.querySelectorAll('.wsHead select').forEach(select=>select.onchange=()=>{location.hash=url(lastOf(+select.value))})
+ document.querySelectorAll('[data-local]').forEach(el=>el.onclick=()=>openSearch(s.i))
+ document.querySelectorAll('[data-folder]').forEach(el=>el.ontoggle=()=>{
+   if(!el.isConnected)return
+   stateOf(s.i).open[el.dataset.folder]=el.open
+   document.querySelectorAll('[data-folder]').forEach(x=>{if(x.dataset.folder===el.dataset.folder&&x.open!==el.open)x.open=el.open})
+   remember()
+ })
+}
+function showSpace(p){
+ const s=spaces[p.i],state=stateOf(p.i),fresh=active?.i!==p.i
+ if(fresh)buildShell(s)
+ active=p
+ const r=state.read[p.id]??={}
+ state.last=p.id
+ if(p.quiz)state.exam=p.id
+ else state.lesson=p.id
+ state.recent=[p.id,...state.recent.filter(k=>k!==p.id&&modules.has(k))].slice(0,6)
+ const a=$('.workspace article'),side=$('.wsSide')
+ const chain=[]
+ for(let g=p.parent;g;g=g.parent)chain.unshift(g.label)
+ const crumb=[link(s.intro.id,s.name),...chain.map(x=>x===shortNames[p.i]?link('project'+p.i,x):x),'<span>'+p.label+'</span>'].join(' / ')
+ const modes=`<div class="mode">${link(state.lesson||s.intro.id,'学习模式',p.quiz?'':'active')}${link(state.exam||'quiz'+p.i+'-0','面试模式',p.quiz?'active':'')}</div>`
+ a.innerHTML=`<div class="wsCrumb">${crumb}</div><div class="wsBar">${modes}<select id="study" aria-label="学习状态"><option>未学习</option><option>学习中</option><option>已掌握</option></select><button id="star"></button></div>${p.body}`
+ enhance(a,p.doc)
+ const next=s.pages[s.pages.indexOf(p)+1]
+ if(next&&!p.quiz)a.insertAdjacentHTML('beforeend',link(next.id,'下一节　'+next.label,'next'))
+ const title=s.name+' · '+(p.question||p.label)
+ document.title=title
+ const star=$('#star')
+ function starText(){star.textContent=stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}
+ starText()
+ star.onclick=()=>{
+   stars=stars.some(x=>x.k===key)?stars.filter(x=>x.k!==key):[...stars,{k:key,t:title}]
+   try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}
+   starText()
+ }
+ const status=$('#study');status.selectedIndex=r.level||0
+ function mark(){
+   document.querySelectorAll('.wsLeaf').forEach(x=>{
+    const id=decodeURIComponent(x.hash.slice(1)),level=state.read[id]?.level||0
+    x.dataset.level=level
+    x.title=['未学习','学习中','已掌握'][level]
+    if(id===p.id)x.setAttribute('aria-current','page')
+    else x.removeAttribute('aria-current')
+   })
+ }
+ status.onchange=()=>{r.level=status.selectedIndex;mark();remember()}
+ document.querySelectorAll('.recent').forEach(x=>x.innerHTML=many(state.recent,id=>link(id,modules.get(id).label,'recentLink')))
+ mark()
+ document.querySelectorAll('.wsLeaf[aria-current]').forEach(x=>{
+   for(let g=x.closest('details');g;g=g.parentElement.closest('details'))g.open=true
+ })
+ if(fresh)side.scrollTop=state.side
+ const current=side.querySelector('[aria-current]'),bounds=current.getBoundingClientRect(),panel=side.getBoundingClientRect()
+ if(bounds.top<panel.top||bounds.bottom>panel.bottom)side.scrollTop+=bounds.top-panel.top-panel.height/2
+ a.querySelectorAll('details').forEach((el,n)=>{el.open=!p.quiz&&!!r.expanded?.[n]})
+ a.querySelectorAll('[data-case]').forEach(b=>{
+   b.onclick=()=>{
+     a.querySelectorAll('[data-case]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)})
+     $('#result').textContent=Number(b.dataset.case)?lab[p.i][2]:lessons[p.i].answer
+   }
+   if(b.dataset.case===r.choice)b.click()
+ })
+ const heads=[...a.querySelectorAll('h2')]
+ const toc=heads.length>1?'<small>本页目录</small>'+many(heads,(h,k)=>'<button data-jump="'+k+'">'+esc(h.textContent)+'</button>'):''
+ document.querySelectorAll('.toc').forEach(x=>x.innerHTML=toc)
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{drawer.close();heads[b.dataset.jump].scrollIntoView()})
+ window.onscroll=()=>{
+   const n=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3?heads.length-1:Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<120))
+   document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',+b.dataset.jump===n))
+   clearTimeout(saveTimer);saveTimer=setTimeout(savePosition,180)
+ }
+ const target=r.y||0,anchor=heads[r.section],offset=r.offset
+
+ const align=()=>{
+   if(active!==p)return
+   const delta=anchor?anchor.getBoundingClientRect().top-offset:target-scrollY
+   if(Math.abs(delta)>1)scrollBy(0,delta)
+ }
+ align();window.onscroll()
+ if(target&&a.querySelector('.diagram')){
+   const events=['wheel','pointerdown','touchstart','keydown']
+   const observer=new ResizeObserver(align)
+   const finish=()=>{
+     observer.disconnect()
+     events.forEach(k=>window.removeEventListener(k,finish,true))
+     clearTimeout(timer)
+   }
+   const timer=setTimeout(finish,4500)
+   events.forEach(k=>window.addEventListener(k,finish,true))
+   observer.observe(a)
+   stopRestoring=finish
+ }
+ remember()
+}
+function openSearch(i=null){
+ scope=i;drawer.close()
+ $('#scope').hidden=!active
+ $('#scope').innerHTML=active?`<button data-range="all">全站</button><button data-range="here">${active.name}</button>`:''
+ $('#scope').querySelectorAll('button').forEach(b=>b.onclick=()=>{scope=b.dataset.range==='all'?null:active.i;filter();input.focus()})
+ pal.showModal();input.value='';filter();input.focus()
+}
+
 function render(){
+ stopRestoring();clearTimeout(saveTimer)
+ savePosition()
  key=decodeURIComponent(location.hash.slice(1));drawer.close();pal.close()
+ const spacePage=modules.get(key)
+ document.body.classList.toggle('inside',!!spacePage)
+ $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
+ if(spacePage){showSpace(spacePage);return}
+ active=null
  let d=docs.find(x=>x.id===key),m=key.match(/^(job|project|quiz|topic)(\d)(?:-([0-3]))?$/),i=Number(m?.[2]),type=m?.[1],page='',crumb=''
  if(d){page=DOMPurify.sanitize(d.html);if(!/<h1[ >]/i.test(page))page='<h1>'+esc(d.name)+'</h1>'+page;const k=cv.jobs.findIndex(j=>j.company===d.name),p=projects.indexOf(d.name);crumb=k>=0?link('job'+k,d.name):p>=0?link('project'+p,projects[p]):link('library',clean(d.group))}
  else if(type==='job'&&cv.jobs[i]){page=job(i);crumb='实习空间'}
@@ -233,6 +503,7 @@ function render(){
  $('nav').innerHTML=link('','个人简历')+link('library','笔记索引')+link('stars','收藏')
  main.innerHTML=key?`<div class="layout">${tree()}<article><div class="crumb">${link('','简历')} / ${crumb||'学习资料'}<button id="star">${stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}</button></div>${page}</article><div class="sticky toc"></div></div>`:resume()
  enhance(main,d)
+ if(!key)cv.jobs.forEach((j,k)=>main.querySelectorAll('a[href="#job'+k+'"]').forEach(a=>a.href=url(lastOf(k))))
  main.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
  main.querySelectorAll('[data-case]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)})
  $('#result').textContent=Number(b.dataset.case)?lab[i][2]:lessons[i].answer
@@ -248,12 +519,15 @@ function render(){
  scrollTo(0,0);onscroll()
 }
 const index=[['','个人简历','首页',cv.intro+cv.skills],...cv.jobs.map((j,i)=>['job'+i,j.company,'实习',j.role]),...cv.projects.map((p,i)=>['project'+i,p.title,'项目',JSON.stringify([p,lessons[i]])]),...topics.map((t,i)=>['topic'+i,t[0],'专题',t.join(' ')]),...lessons.flatMap((_,i)=>questions(i).map((q,n)=>['quiz'+i+'-'+n,q[1],projects[i].slice(0,5),q.join(' ')])),...docs.map(d=>[d.id,d.name,clean(d.group),d.html])]
+const localIndex=[...modules.values()].map(p=>[p.id,p.question||(p.id==='project'+p.i?cv.jobs[p.i].title:p.label),p.name,p.body.split('<h2>其他项目如何处理？')[0]+' '+(p.parent?.label||'')])
 let pick=0
-function filter(){let q=input.value.trim().toLowerCase();pick=0;let hits=index.filter(x=>x.slice(1).join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q)).sort((a,b)=>Number(b[1].toLowerCase().includes(q))-Number(a[1].toLowerCase().includes(q)))
+function filter(){let q=input.value.trim().toLowerCase();pick=0;$('#scope').querySelectorAll('button').forEach(b=>b.classList.toggle('active',(scope===null)===(b.dataset.range==='all')))
+ const pool=scope===null?[...index.filter(x=>!modules.has(x[0])),...localIndex]:localIndex.filter(x=>modules.get(x[0]).i===scope)
+ let hits=pool.filter(x=>x.slice(1).join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q)).sort((a,b)=>Number(b[1].toLowerCase().includes(q))-Number(a[1].toLowerCase().includes(q)))
  $('#hits').innerHTML=many(hits,([k,t,g],i)=>link(k,esc(t)+'<small>'+esc(g)+'</small>',i?'':'pick'))||'未找到匹配内容';$('#hits').scrollTop=0}
 $('#search').innerHTML=icon('search')+'<span>搜索</span><kbd>Ctrl K</kbd>';$('#menu').innerHTML=icon('menu',22)
-$('#menu').onclick=()=>drawer.showModal()
-$('#search').onclick=()=>{drawer.close();pal.showModal();input.value='';filter();input.focus()}
+$('#menu').onclick=()=>{drawer.showModal();drawer.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}
+$('#search').onclick=()=>openSearch()
 input.oninput=filter
 document.onkeydown=e=>{
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#search').click()}
@@ -263,7 +537,7 @@ document.onkeydown=e=>{
  if(e.key==='Enter'){e.preventDefault();a[pick].click()}
  if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();a[pick].className='';pick=(pick+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[pick].className='pick';a[pick].scrollIntoView({block:'nearest'})}
 }
-document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){drawer.close();pal.close();if(a.getAttribute('href')===url(key))scrollTo(0,0)}})
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){drawer.close();pal.close();if(!active&&a.getAttribute('href')===url(key))scrollTo(0,0)}})
 window.onhashchange=render
 render()
 </script></body></html>
