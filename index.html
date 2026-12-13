@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紫曦的面试笔记</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172442;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif}button,input{font:inherit;color:inherit}a,button{cursor:pointer;text-decoration:none;color:inherit}button{background:white;border:1px solid #dce3ee;border-radius:10px;padding:7px 14px}a:hover,button:hover{color:#365ce8}aside{position:fixed;inset:0 auto 0 0;width:242px;background:white;border-right:1px solid #e4e8f0;padding:30px 20px;overflow:auto;z-index:3}b.logo{font-size:19px;display:flex;align-items:center;gap:12px;margin:0 7px 36px}.logo i{background:#3357df;border-radius:11px;color:white;width:36px;text-align:center;line-height:36px;font-style:normal}nav a{padding:10px 14px;display:flex;align-items:center;gap:14px;border-radius:9px;margin:4px 0}nav svg,.search svg{width:20px;height:20px;flex:none}small{font-size:14px;color:#65718a}nav small{margin-left:auto}nav p{margin:28px 14px 10px;font-size:14px;color:#73819a}.on{background:#edf2ff;color:#284fd6;font-weight:600}main{margin-left:242px;padding:28px clamp(22px,4vw,80px) 80px;max-width:1470px}header,.search,.row{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:30px}.search{background:white;border:1px solid #dfe5ee;border-radius:12px;padding:9px 15px;width:min(480px,65%);color:#65718a}.search input{width:100%;outline:0;border:0;color:#172442;min-width:0}.search:focus-within{border-color:#365ce8}#menu{display:none}
+.hero{background:linear-gradient(115deg,#183aa5,#365ee4 70%,#6489fb);border-radius:22px;position:relative;overflow:hidden;color:white;padding:32px 36px;isolation:isolate}.hero svg{position:absolute;right:0;height:100%;top:0;z-index:-1}.hero h1{margin:12px 0 4px;font-size:clamp(24px,2.4vw,36px)}.hero p{margin:0 0 22px;color:#e5edff}.hero a{display:inline-block;color:#2044c6;background:white;padding:8px 18px;border-radius:9px;font-weight:600}.hero span{font-size:14px;letter-spacing:1px}
+.row{justify-content:space-between}h2{font-size:21px;margin:30px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.card,article,.list{background:white;border:1px solid #e1e7f1;border-radius:17px;padding:20px 22px;min-width:0}.card .row{margin-bottom:10px;font-size:18px;font-weight:650}.card svg{width:36px;height:36px;padding:8px;background:var(--bg);color:var(--ink);border-radius:10px}.card .row a{margin-right:auto}.link{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #edf0f6;overflow-wrap:anywhere}.link:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink,#5777ca);flex:none}.link small{margin-left:auto;white-space:nowrap}.list .link:first-child{border:0}
+article{margin:16px auto;padding:clamp(18px,4vw,60px);line-height:1.95;overflow-wrap:anywhere}article h1{font-size:1.65rem;line-height:1.4;margin-top:0}article h2{border-bottom:1px solid #e2e8f2;padding-bottom:6px}article a{color:#2856cc;text-decoration:underline;text-underline-offset:3px}article blockquote{border-left:4px solid #547af1;margin:18px 0;background:#f1f5ff;padding:2px 16px}article ul,article ol{padding-left:23px}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #dee5ef;padding:10px;text-align:left;min-width:125px;vertical-align:top}th{background:#eff4fc}tr:nth-child(even){background:#f9faff}pre{background:#f4f6fb;padding:14px}article img{max-width:100%}.diagram{text-align:center;overflow:auto}.diagram svg{min-width:490px}summary{cursor:pointer;color:#3055c7}details button{display:block;text-align:left;border:0}#shade{display:none}
+@media(max-width:1080px){.hero svg{right:-90px;opacity:.55}}
+@media(max-width:800px){aside{display:none}aside.open{display:block}aside.open+#shade{display:block;position:fixed;inset:0;background:#0d193a66;z-index:2}main{margin:0;padding:16px 14px 60px}header{margin-bottom:18px}header small{display:none}#menu{display:block;white-space:nowrap}.search{flex:1}.hero{padding:22px}.hero svg{right:-145px;opacity:.3}.hero p{max-width:85%}.grid{gap:12px}.card{padding:16px}article{font-size:16px}article h1{font-size:1.4rem}.row button{white-space:nowrap;padding:6px 10px}.link small{font-size:13px}}
+</style>
+<aside><b class="logo"><i>曦</i>面试笔记</b><nav></nav></aside><div id="shade"></div>
+<main><header><a href="offline.html" download="面试笔记.html" style="white-space:nowrap;font-size:14px">下载离线版</a><button id="menu">目录</button><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索笔记、技术或公司" aria-label="全文搜索"></label><small id="stats"></small></header><section></section></main>
+<script src="content.js"></script><script src="purify.js"></script><script src="mermaid.js"></script>
+<script>
+const $=s=>document.querySelector(s),box=$('section'),query=$('input'),groups=[...new Set(docs.map(d=>d.group))].sort(),clean=s=>s.replace(/^\d+_/,''),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),url=s=>'#'+encodeURIComponent(s)
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M6 3h12v18l-6-4-6 4z','M5 2h10l4 4v16H5zM9 10h6M9 15h5','M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3','M4 21V3h11v18M15 9h5v12M8 8h3M8 12h3M2 21h20','M2 5h8l3 3h9v12H2z','M12 2l10 6-10 6L2 8zM2 13l10 6 10-6','M3 4h18v13H9l-6 4zM8 9h8M8 13h5','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18','M4 3h16v18H4zM9 3v18']
+const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+(paths[i]||paths[9])+'"/></svg>'
+let saved=new Set(),focusDoc=docs.find(d=>d.id.startsWith('02_')&&d.name==='北京中科闻歌')
+try{saved=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
+const items=g=>docs.filter(d=>d.group===g),link=(d,tag=false)=>'<a class="link" href="'+url(d.id)+'">'+esc(d.name)+(tag?'<small>'+esc(clean(d.group))+'</small>':'')+'</a>'
+function closeNav(){$('aside').classList.remove('open')}
+$('#menu').onclick=()=>$('aside').classList.add('open');$('#shade').onclick=closeNav
+mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',fontFamily:'system-ui'})
+function render(){
+ let key=decodeURIComponent(location.hash.slice(1)),d=docs.find(x=>x.id===key),q=query.value.trim().toLowerCase()
+ $('#stats').textContent=(groups.length-1)+' 个模块 · '+docs.length+' 篇笔记'
+ $('nav').innerHTML=['','收藏',...groups].map((g,i)=>(i===2?'<p>知识库</p>':'')+'<a class="'+(!q&&(d?d.group:key)===g?'on':'')+'" href="'+url(g)+'">'+icon(i)+esc(clean(g)||'学习总览')+(i?'<small>'+(i===1?saved.size:items(g).length)+'</small>':'')+'</a>').join('')
+ if(q||key&&!d){
+ let hits=q?docs.filter(x=>(x.id+x.html.replace(/<[^>]*>/g,'')).toLowerCase().includes(q)):key==='收藏'?docs.filter(x=>saved.has(x.id)):items(key)
+ box.innerHTML='<h2>'+(q?'搜索结果':esc(clean(key)))+' · '+hits.length+'</h2><div class="list">'+(hits.map(x=>link(x,true)).join('')||(q?'换个关键词试试':key==='收藏'?'打开笔记，点击「收藏」即可添加。':'暂无笔记'))+'</div>';return
+ }
+ if(!d){
+ let art=Array.from({length:3},(_,i)=>'<g transform="translate(0 '+(90-i*43)+')"><path d="M50 95L205 21 360 95 205 169Z" fill="'+['#203ebb','#639efa','#edf6ff'][i]+'" stroke="#b7e5ff" stroke-width="2"/><path d="M50 95v12l155 74 155-74V95l-155 74Z" fill="#99c9ff" opacity=".7"/></g>').join('')
+ box.innerHTML=(focusDoc?'<div class="hero"><svg viewBox="0 0 420 290">'+art+'<path d="M128 90l75-36 21 10-75 36zm35 17 75-36 13 6-75 36zm27 13 48-23 13 6-48 23z" fill="#4269e8"/></svg><span>专题研读　/　公司研究</span><h1>北京中科闻歌</h1><p>从决策 AI 产品体系到销售 Agent 的实际应用</p><a href="'+url(focusDoc.id)+'">阅读研究笔记</a></div>':'')+'<h2>全部笔记</h2><div class="grid">'+groups.map((g,i)=>'<div class="card" style="--ink:'+['#4161cf','#098578','#8353cc','#c46621','#2169b4','#ba4671','#167886','#516480'][i%8]+';--bg:color-mix(in srgb,var(--ink) 10%,white)"><div class="row">'+icon(i+2)+'<a href="'+url(g)+'">'+esc(clean(g))+'</a><small>'+items(g).length+' 篇</small></div>'+items(g).map(x=>link(x)).join('')+'</div>').join('')+'</div>';return
+ }
+ box.innerHTML='<div class="row"><a href="'+url(d.group)+'">'+esc(clean(d.group))+'</a><button id="star">'+(saved.has(key)?'★ 已收藏':'☆ 收藏')+'</button></div><article>'+DOMPurify.sanitize(d.html)+'</article>'
+ $('#star').onclick=()=>{saved.has(key)?saved.delete(key):saved.add(key);try{localStorage.setItem('stars',JSON.stringify([...saved]))}catch{}render()}
+ const a=$('article'),toc=document.createElement('details');toc.innerHTML='<summary>本文目录</summary>'
+ a.querySelectorAll('h2').forEach(h=>{let b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>{toc.open=false;h.scrollIntoView()};toc.append(b)})
+ if(toc.children.length>1)(a.querySelector('h1')||a.firstElementChild).after(toc)
+ a.querySelectorAll('table').forEach(t=>{let w=document.createElement('div');w.className='scroll';t.before(w);w.append(t)})
+ a.querySelectorAll('a').forEach(l=>{
+ let href=l.getAttribute('href')||'',u=new URL(href,'https://notes.invalid/'+d.id),p=decodeURIComponent(u.pathname.slice(1)).replace(/\/$/,'')
+ if(u.hostname==='notes.invalid'){
+ if(docs.some(x=>x.id===p)){l.href=url(p);return}
+ let r=Object.keys(repos).find(k=>p===k||p.startsWith(k+'/'))
+ if(!r){l.removeAttribute('href');l.append('（本地文件）');return}
+ l.href=(p===r?repos[r]:repos[r].replace('/tree/','/blob/')+p.slice(r.length))
+ }
+ l.target='_blank';l.rel='noopener noreferrer'
+ })
+ a.querySelectorAll('pre code.language-mermaid').forEach(async c=>{let w=document.createElement('div');w.className='diagram';w.textContent=c.textContent;c.parentNode.replaceWith(w);try{await mermaid.run({nodes:[w]})}catch{w.textContent=c.textContent}})
+}
+function go(){query.value='';closeNav();render();scrollTo(0,0)}
+window.onhashchange=go;query.oninput=()=>{render();scrollTo(0,0)}
+document.onclick=e=>{let a=e.target.closest('a');if(a?.getAttribute('href')===location.hash||a?.getAttribute('href')==='#'&&!location.hash)go()}
+render()
+</script></html>
