@@ -1,58 +1,228 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>紫曦的面试笔记</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172442;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif}button,input{font:inherit;color:inherit}a,button{cursor:pointer;text-decoration:none;color:inherit}button{background:white;border:1px solid #dce3ee;border-radius:10px;padding:7px 14px}a:hover,button:hover{color:#365ce8}aside{position:fixed;inset:0 auto 0 0;width:242px;background:white;border-right:1px solid #e4e8f0;padding:30px 20px;overflow:auto;z-index:3}b.logo{font-size:19px;display:flex;align-items:center;gap:12px;margin:0 7px 36px}.logo i{background:#3357df;border-radius:11px;color:white;width:36px;text-align:center;line-height:36px;font-style:normal}nav a{padding:10px 14px;display:flex;align-items:center;gap:14px;border-radius:9px;margin:4px 0}nav svg,.search svg{width:20px;height:20px;flex:none}small{font-size:14px;color:#65718a}nav small{margin-left:auto}nav p{margin:28px 14px 10px;font-size:14px;color:#73819a}.on{background:#edf2ff;color:#284fd6;font-weight:600}main{margin-left:242px;padding:28px clamp(22px,4vw,80px) 80px;max-width:1470px}header,.search,.row{display:flex;align-items:center;gap:12px}header{justify-content:space-between;margin-bottom:30px}.search{background:white;border:1px solid #dfe5ee;border-radius:12px;padding:9px 15px;width:min(480px,65%);color:#65718a}.search input{width:100%;outline:0;border:0;color:#172442;min-width:0}.search:focus-within{border-color:#365ce8}#menu{display:none}
-.hero{background:linear-gradient(115deg,#183aa5,#365ee4 70%,#6489fb);border-radius:22px;position:relative;overflow:hidden;color:white;padding:32px 36px;isolation:isolate}.hero svg{position:absolute;right:0;height:100%;top:0;z-index:-1}.hero h1{margin:12px 0 4px;font-size:clamp(24px,2.4vw,36px)}.hero p{margin:0 0 22px;color:#e5edff}.hero a{display:inline-block;color:#2044c6;background:white;padding:8px 18px;border-radius:9px;font-weight:600}.hero span{font-size:14px;letter-spacing:1px}
-.row{justify-content:space-between}h2{font-size:21px;margin:30px 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}.card,article,.list{background:white;border:1px solid #e1e7f1;border-radius:17px;padding:20px 22px;min-width:0}.card .row{margin-bottom:10px;font-size:18px;font-weight:650}.card svg{width:36px;height:36px;padding:8px;background:var(--bg);color:var(--ink);border-radius:10px}.card .row a{margin-right:auto}.link{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #edf0f6;overflow-wrap:anywhere}.link:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink,#5777ca);flex:none}.link small{margin-left:auto;white-space:nowrap}.list .link:first-child{border:0}
-article{margin:16px auto;padding:clamp(18px,4vw,60px);line-height:1.95;overflow-wrap:anywhere}article h1{font-size:1.65rem;line-height:1.4;margin-top:0}article h2{border-bottom:1px solid #e2e8f2;padding-bottom:6px}article a{color:#2856cc;text-decoration:underline;text-underline-offset:3px}article blockquote{border-left:4px solid #547af1;margin:18px 0;background:#f1f5ff;padding:2px 16px}article ul,article ol{padding-left:23px}.scroll,pre{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px}td,th{border:1px solid #dee5ef;padding:10px;text-align:left;min-width:125px;vertical-align:top}th{background:#eff4fc}tr:nth-child(even){background:#f9faff}pre{background:#f4f6fb;padding:14px}article img{max-width:100%}.diagram{text-align:center;overflow:auto}.diagram svg{min-width:490px}summary{cursor:pointer;color:#3055c7}details button{display:block;text-align:left;border:0}#shade{display:none}
-@media(max-width:1080px){.hero svg{right:-90px;opacity:.55}}
-@media(max-width:800px){aside{display:none}aside.open{display:block}aside.open+#shade{display:block;position:fixed;inset:0;background:#0d193a66;z-index:2}main{margin:0;padding:16px 14px 60px}header{margin-bottom:18px}header small{display:none}#menu{display:block;white-space:nowrap}.search{flex:1}.hero{padding:22px}.hero svg{right:-145px;opacity:.3}.hero p{max-width:85%}.grid{gap:12px}.card{padding:16px}article{font-size:16px}article h1{font-size:1.4rem}.row button{white-space:nowrap;padding:6px 10px}.link small{font-size:13px}}
-</style>
-<aside><b class="logo"><i>曦</i>面试笔记</b><nav></nav></aside><div id="shade"></div>
-<main><header><a href="offline.html" download="面试笔记.html" style="white-space:nowrap;font-size:14px">下载离线版</a><button id="menu">目录</button><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input type="search" placeholder="搜索笔记、技术或公司" aria-label="全文搜索"></label><small id="stats"></small></header><section></section></main>
-<script src="content.js"></script><script src="purify.js"></script><script src="mermaid.js"></script>
-<script>
-const $=s=>document.querySelector(s),box=$('section'),query=$('input'),groups=[...new Set(docs.map(d=>d.group))].sort(),clean=s=>s.replace(/^\d+_/,''),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),url=s=>'#'+encodeURIComponent(s)
-const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M6 3h12v18l-6-4-6 4z','M5 2h10l4 4v16H5zM9 10h6M9 15h5','M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3','M4 21V3h11v18M15 9h5v12M8 8h3M8 12h3M2 21h20','M2 5h8l3 3h9v12H2z','M12 2l10 6-10 6L2 8zM2 13l10 6 10-6','M3 4h18v13H9l-6 4zM8 9h8M8 13h5','M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18','M4 3h16v18H4zM9 3v18']
-const icon=i=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+(paths[i]||paths[9])+'"/></svg>'
-let saved=new Set(),focusDoc=docs.find(d=>d.id.startsWith('02_')&&d.name==='北京中科闻歌')
-try{saved=new Set(JSON.parse(localStorage.getItem('stars')||'[]'))}catch{}
-const items=g=>docs.filter(d=>d.group===g),link=(d,tag=false)=>'<a class="link" href="'+url(d.id)+'">'+esc(d.name)+(tag?'<small>'+esc(clean(d.group))+'</small>':'')+'</a>'
-function closeNav(){$('aside').classList.remove('open')}
-$('#menu').onclick=()=>$('aside').classList.add('open');$('#shade').onclick=closeNav
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>欧阳紫曦 · 简历研习</title><style>*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;color:#17191f;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--blue:#254fe4;--line:#e6e8ed;--muted:#606878}a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .17s,background .17s}button,input{font:inherit;border:none;background:none;padding:0;color:inherit}button:hover,a:hover,summary:hover,.active{color:var(--blue)}svg{vertical-align:middle;flex:none}header{position:sticky;top:0;background:white;border-bottom:1px solid var(--line);z-index:5}header>div,.flex,.brand,nav,.action,.contact,.input,.steps,.edu,.line,.mode,.crumb{display:flex;align-items:center;gap:12px}header>div{max-width:1280px;margin:auto;padding:0 4%;height:66px;font-size:14px;gap:26px}.brand{font-weight:700;font-size:18px;letter-spacing:-.6px;gap:9px}nav{gap:25px;margin-left:20px}nav a{line-height:65px;border-bottom:2px solid transparent}nav a.active{border-color:var(--blue)}#search{margin-left:auto;background:#f5f6f8;color:#626976;border:1px solid #edeef0;border-radius:9px;display:flex;align-items:center;gap:10px;padding:5px 10px}kbd{font:12px system-ui;border:1px solid #dddfe4;border-radius:4px;background:white;padding:1px 5px}#menu{display:none}small,footer,.meta,time,.crumb{color:var(--muted);font-size:14px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4;letter-spacing:-.03em;text-wrap:pretty}h1{font-size:34px}h2{font-size:24px}h3{font-size:19px}p,li{color:#393e49}strong{font-weight:600;color:#212531}.wide{width:min(1060px,90%);margin:auto}.hero{position:relative;padding:68px 0 49px;isolation:isolate}.art{position:absolute;right:-2%;top:6%;height:89%;width:38%;z-index:-1}.hero h1{font-size:clamp(44px,5vw,68px);letter-spacing:-.05em;line-height:1.17}.hero h3{font-size:clamp(18px,2vw,23px);margin:16px 0;font-weight:540;color:#343a47}.hero p{max-width:62%;font-size:17px;color:#535c6a}.kicker{color:var(--blue);font-size:13px;font-weight:650;letter-spacing:.14em;margin-bottom:14px}.contact{gap:10px 20px;flex-wrap:wrap;font-size:14px;margin-top:24px;color:#454e5e}.contact span{white-space:nowrap}.contact svg{margin-right:6px;color:#687389;vertical-align:-3px}.resume{display:grid;grid-template-columns:166px minmax(0,1fr);gap:50px;border-top:1px solid var(--line);padding:34px 0 90px}.sticky{position:sticky;top:95px;align-self:start;max-height:calc(100vh - 112px);overflow:auto}.toc button,.tree a,.tree summary,.tree button{display:block;text-align:left;font-size:14px;padding:6px 10px;width:100%;border-radius:6px;line-height:1.6;margin:2px 0}.toc button{border-left:2px solid var(--line);border-radius:0;padding:6px 15px;margin:0}.toc button.active{border-color:var(--blue);font-weight:600}.toc small,.tree small{display:block;font-weight:600;font-size:13px;margin:0 0 14px 10px}.tree a.active,.tree a:hover,.tree button:hover{background:#eff3ff;color:var(--blue)}.resume section+section{border-top:1px solid var(--line);padding-top:30px;margin-top:32px}.resume h2{margin-bottom:20px}.edu{gap:18px;margin:16px 0}.edu b{font-size:17px}.edu time,.line time,.push{margin-left:auto}.edu em{font-size:14px;font-style:normal;color:var(--blue)}.mark{display:grid;place-items:center;width:42px;height:42px;background:#eef3ff;border-radius:12px;color:var(--blue);flex:none}.entry+.entry{border-top:1px solid var(--line);padding-top:28px;margin-top:32px}.entry p{margin:13px 0}.line h3{font-size:21px}.action{color:var(--blue);font-size:14px;font-weight:550;gap:6px;display:inline-flex}.projectTitle{display:block;font-size:18px;font-weight:600;color:var(--blue);margin:20px 0 6px}.entry .position{color:#586275;font-size:15px;margin:6px 0}.entry li+li,article li+li{margin-top:9px}ul,ol{padding-left:1.35em}li::marker{color:#8490a6}code{font:14px/1.65 Consolas,monospace;background:#f4f5f8;border-radius:5px;padding:2px 5px}.entry .meta a,article a{color:var(--blue)}.layout{display:grid;grid-template-columns:215px minmax(0,760px) 175px;justify-content:center;gap:clamp(24px,3vw,54px);padding:34px 3% 90px}.tree{padding-right:12px;border-right:1px solid var(--line);min-height:calc(100vh - 115px)}.tree small{margin-top:22px;margin-bottom:6px}.tree details{border:0;padding:0}.tree details a{padding-left:22px}.tree summary{font-weight:500}.tree summary:before{content:'›';margin-right:8px}.tree details[open] summary:before{content:'⌄'}.crumb{gap:8px;flex-wrap:wrap;margin-bottom:23px}.crumb a{color:#515b70}.crumb button{margin-left:auto}.mode{gap:0;background:#f3f4f6;padding:3px;border-radius:9px;display:inline-flex;margin-top:20px}.mode a{color:#505765;font-size:14px;padding:4px 14px;border-radius:7px}.mode a.active{color:#173fc4;background:white;box-shadow:0 1px 3px #1025541c}article{min-width:0;overflow-wrap:anywhere}article h2{margin:36px 0 14px;font-size:22px}article h3{margin:22px 0 10px}article p{margin:14px 0}article img{max-width:100%}article .lead{color:#545c6c;font-size:17px}.note,blockquote{background:#f3f6ff;border-left:3px solid #5579ed;margin:20px 0;padding:12px 18px;color:#233e77}.note p,blockquote p{margin:0}.steps{padding:23px 8px;justify-content:space-evenly;gap:6px;border-block:1px solid var(--line);margin:22px 0;text-align:center;font-size:14px}.steps b{display:block;font-size:16px}.steps span{color:#697085}.steps svg{color:var(--blue)}details{padding:15px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600}summary::marker{color:#9098a8}details details{margin-left:14px;border:0;padding:6px 0}details small{display:block;margin-bottom:4px}.next{display:block;margin:26px 0;padding:16px 0;border-block:1px solid var(--line);font-weight:600}.scroll,pre,.diagram{overflow:auto}pre{background:#f5f7fa;padding:16px}.diagram{text-align:center}.diagram svg{min-width:430px}table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;vertical-align:top;min-width:125px;padding:10px 12px;border:1px solid var(--line)}th{background:#f6f7f9}.list a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}dialog{border:1px solid var(--line);padding:0;border-radius:16px;width:min(620px,94vw);color:inherit}dialog::backdrop{background:#131b3059}.input,footer{padding:14px 20px;border-bottom:1px solid var(--line)}input{outline:none;flex:1;min-width:0}#hits{max-height:54vh;overflow:auto;padding:10px}#hits a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px}#hits small{margin-left:auto;white-space:nowrap}#hits .pick{background:#edf2ff;color:var(--blue)}#drawer{margin:0;width:min(330px,90vw);max-height:100dvh;height:100dvh;border-radius:0;padding:18px}#drawer .tree{min-height:0;border:0}#drawer .sticky{position:static;max-height:none}#drawer .toc{margin:20px 0}.primary{display:inline-block;background:var(--blue);color:white;border-radius:9px;padding:8px 16px;font-size:15px}.primary:hover{color:white;background:#183ab6}.buttons{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0}.buttons button{border:1px solid var(--line);padding:6px 14px;border-radius:8px}.buttons button.active{background:#eef3ff;border-color:#c0ceff}.buttons button:disabled{opacity:.45;cursor:default}
+@media(max-width:1100px){.layout{grid-template-columns:200px minmax(0,760px)}.layout>.toc{display:none}#menu{display:block}.resume{grid-template-columns:130px minmax(0,1fr);gap:22px}.edu{gap:12px;flex-wrap:wrap}.contact{max-width:65%}}
+@media(max-width:850px){nav,#search span,kbd,.resume>.toc,.layout>.tree{display:none}.resume,.layout{display:block}.layout{padding:24px 5% 60px}.hero{padding:42px 0 28px}.hero p,.contact{max-width:100%}.art{height:142px;top:8px;width:36%;right:0}.hero h3{margin:25px 0 12px}.hero p{font-size:16px}.edu{display:grid;grid-template-columns:42px 1fr auto;gap:0 12px;font-size:14px}.edu .mark{grid-row:span 2}.edu time{grid-area:1/3}.edu em{grid-area:2/3;text-align:right}.line{flex-wrap:wrap;gap:5px 10px}.line time{font-size:13px}.line .action{width:100%}header>div{gap:16px;height:58px}.contact{gap:8px 13px}.steps{flex-direction:column}.steps svg{transform:rotate(90deg)}h1{font-size:28px}.resume{padding-top:22px}.hero h1{font-size:42px}.hero h3{font-size:17px}.kicker{font-size:12px}.entry .position{font-size:14px}.resume h2{font-size:22px}.wide{width:90%}#search{padding:7px}}
+@media(max-width:490px){.edu{grid-template-columns:1fr auto;gap:3px 4px}.edu .mark{display:none}.edu time{grid-area:1/2;font-size:12px}.edu em{grid-area:2/2;font-size:12px}.edu b{font-size:16px}.contact{font-size:13px}.art{height:116px;top:18px}.hero h3{font-size:16px}.brand{font-size:16px}header>div{gap:11px}.line h3{font-size:19px}.line .mark{width:32px;height:32px}.line .action{width:auto}.line time{width:100%;margin:4px 0}.entry .position{margin-top:0}}
+@media(prefers-reduced-motion:no-preference){article,.wide{animation:show .2s ease-out}@keyframes show{from{opacity:.5;transform:translateY(3px)}}}
+@media(max-width:600px){.hero h3{text-wrap:balance;line-height:1.55}.hero h3 span{display:block}.contact{display:grid;grid-template-columns:auto 1fr;gap:8px 10px}.contact span{white-space:normal}.steps{align-items:stretch;text-align:left;padding:16px 12px}.steps div{display:grid;grid-template-columns:40% 1fr;align-items:center}.steps svg{margin-left:10px}.steps b{font-size:15px}.tree a,.tree summary,.toc button{padding-block:10px}.tree a{font-size:15px}}
+@media(max-width:365px){.contact{display:flex}.hero h1{font-size:36px}.edu{display:flex;gap:4px 12px}.edu span{order:3}.edu em{order:4;margin-left:auto}}
+.tree{scrollbar-width:thin;scrollbar-color:#d6dbe4 transparent}
+.tree summary::-webkit-details-marker{display:none}
+article details+small{margin-top:16px;display:block}
+.lab{background:#f6f8fc;padding:18px 20px;border-radius:12px}.lab .buttons{margin:14px 0 0}.lab button{background:white;font-size:15px}.lab #result:not(:empty){margin-top:14px;border-top:1px solid #dfe4ef;padding-top:14px}.tree a,.toc button{overflow-wrap:anywhere}.tree summary:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #4369f1;outline-offset:2px}.hero h3{text-wrap:balance}
+</style></head><body>
+<header><div><a class="brand" href="#"><svg width="28" height="28" viewBox="0 0 28 28" fill="#254fe4"><path d="M1 6l12-5v21L1 27zm14 0 12-5v21l-12 5z"/></svg>简历研习</a><nav></nav><button id="search" aria-label="快捷搜索"></button><a id="download" href="offline.html" download="简历研习.html">离线版</a><button id="menu" aria-label="导航目录"></button></div></header>
+<main></main><dialog id="drawer"></dialog><dialog id="palette"><div class="input"><input type="search" placeholder="搜索经历、项目、技术或问题…" aria-label="搜索"><button onclick="this.closest('dialog').close()">关闭</button></div><div id="hits"></div><footer>↑ ↓ 选择　 Enter 打开　 Esc 关闭</footer></dialog>
+<script src="content.js"></script><script src="purify.js"></script><script src="mermaid.js"></script><script>const projects=['企业客户经营与商机跟进','副店长助手','基于证据驱动的智能排障','跨境客户经营','开源投资研究']
+const lessons=[{
+ pain:'明天拜访客户，先确认预算还是推动签约？两周前的纪要说计划本月签约，昨天的记录却显示预算还没审批。销售需要看到时间与依据，才能判断计划是否可行。',
+ need:'以客户为入口，先列出关键事实和出处，再解释冲突，最后提出待核实的问题。客户可以有多笔商机，不能把不同合同的状态混为一谈。',
+ flow:['画像页|选客户与商机','检索层|查纪要与版本','分析层|核对时序','销售|确认下一步'],
+ design:'先检查当前用户能否查看这笔商机，再并行查询历史事实和业务文档。返回结果携带客户、商机、资料版本与来源。页面仅接收当前请求的响应。',
+ trade:'全量拼入历史记录实现简单，却容易把过期计划当成现状。按需检索能减少干扰，但可能漏掉反例。用包含新旧冲突的测试任务单独检查。',
+ value:'用同一组跨会话问题比较优化前后的关键事实覆盖。30 条是任务数，不能直接当作事实数。72% 到 90% 增加了 18 个百分点，不能据此推算成交率。',
+ test:'如果预算仍未审批',answer:'先询问审批负责人和预计日期，再确认本月签约计划。保留两条纪要供销售复核，不直接判定客户流失。',
+ q:['如何区分客户记忆和企业知识？','客户记忆描述某个客户的历史状态。企业知识描述通用规则，例如审批制度。两者都要核对来源和权限。','同一商机的两条纪要互相矛盾时怎么处理？','先比较时间、来源和所指字段。计划签约与预算未批可以同时成立。不能只保留最后一条。']
+}]
+const topics=[['检索与记忆','如何让模型只看到当前任务需要的事实？','先确定访问范围，再查找候选内容。结合关键词和语义匹配排序，最后核对版本、引用和时间。相关并不代表有效。','如果新制度没有命中，宁可提示缺少依据，也不能静默退回已经失效的版本。',[0,1,2,3]]]
+
+lessons.push({
+ pain:'早高峰，多家店同时请求昨日经营日报。若消息重发就重新算一遍，店长可能收到两份数字不同的报告。',
+ need:'分清三种动作。查订单要即时返回，日报可以排队，补货提醒只提供建议。三者都必须限定店铺和统计时间。',
+ flow:['工作台|选择店铺和日期','任务服务|核对已有日报','队列与消费者|计算并保存','通知服务|发送结果链接'],
+ design:'用店铺、营业日、统计口径和数据批次作为唯一键。消费者领取任务时原子更新状态，保存结果后单独记录通知进度。读订单时由服务端确认当前账号可访问的店铺。',
+ trade:'同步调用逻辑短，适合单笔查询。消息队列能平滑集中请求，但要处理重复投递、消费失败和信息延迟。日报还需展示生成时间。',
+ value:'重复投递同一任务，核对有效报告数量和计算次数。单独统计生成延迟与通知失败率。简历没有给出节省比例。',
+ test:'日报已生成，通知却失败了',answer:'保留报告编号，重新投递通知并使用幂等键去重。若营业数据发生修订，按新批次重算，不能沿用旧报告。',
+ q:['幂等是什么意思？','同一次业务操作被重复请求，最终业务结果仍与执行一次相同。这里要求一份有效日报，消息可以到达多次。','两个消费者同时发现日报不存在怎么办？','仅先查询再插入仍有竞争。用数据库唯一约束竞争同一个任务，并检查已有任务的执行状态。']
+},{
+ pain:'研发同学看到服务报错时，搜索常会返回相似文档。相似描述可能属于另一个版本，过早下结论会误导后续排查。',
+ need:'把入口定位、证据检索与结论生成分开。每条关键判断附工具来源、时间和适用对象，材料不足时列出还需要确认的信息。',
+ flow:['入口定位|确定对象与时间','执行框架|选择工具','证据整理|保留来源','结论|给出可复核依据'],
+ design:'ReAct 让模型根据上一步观察选择下一步动作。执行框架记录每次调用的任务编号、工具版本和结果引用。长对话压缩后仍能通过引用找到原始证据。',
+ trade:'保留完整工具输出便于回看，但占用上下文。折叠旧轮次可降低冗余，代价是可能漏掉反例。保留冲突证据、关键时间和原文链接。',
+ value:'内部离线测试分别记录入口定位准确率 90%+、Recall@5 达 85%+、端到端成功率 85%+。三者的分母不同，不将它们相乘或外推到线上。',
+ test:'前五条检索结果里有正确文档，结论却错误',answer:'先核对入口，再查正确证据是否进入最终上下文、是否被旧版本覆盖，最后检查生成结论是否引用了它。把该样例加入分层回归测试。',
+ q:['Recall@5 具体衡量什么？','在前五条结果里找回了多少已标注的相关资料。若标注四份，前五命中三份，该问题召回率为 75%。','为什么不能把命中任意一条当成召回率？','命中率只看有没有命中。相关资料不止一份时，它不能反映证据是否齐全。']
+},{
+ pain:'客户希望两周交付。销售记录显示客户意向强，交付团队却还没有确认排期。直接依据意向生成承诺会忽略履约风险。',
+ need:'分别评估客户意向、交付可行性和商务合规。分析可以并行，关键结论要交叉核验，高风险动作交给人审批。',
+ flow:['租户入口|验证角色','状态机|安排并行任务','核验节点|标记证据冲突','人工审批|确认操作'],
+ design:'把租户、任务状态和版本一起持久化。后台 Worker 领取任务，保存每个分支的输出。浏览器通过 SSE 按事件编号恢复展示，后台任务通过状态机恢复执行。',
+ trade:'串行流程更容易追踪。并行可缩短互相独立的分析，但必须明确哪个分支是必要条件。缺少合规结论时保留待审核状态。',
+ value:'模拟跨租户读取、审批重复提交、刷新页面和进程退出。分别核对可见数据、外部动作次数、展示进度与后台任务状态。',
+ test:'销售关闭页面后再次进入',answer:'按任务编号读取已授权的状态快照，再补收后续事件。连接断开不能作为任务失败的证据，也不应触发第二次执行。',
+ q:['为什么角色权限和行级安全可以同时用？','角色决定可以执行的操作，数据库行级规则约束本次操作能够访问哪些记录。两者共同限定访问范围。','同一个人切换到另一个租户后能否沿用旧任务？','读取前重新校验成员关系和任务所属租户，不能仅凭可见的任务编号返回数据。']
+},{
+ pain:'研究报告更新后，读者很难判断投资观点为何变化。缺少时间和来源时，旧数据也可能被当成最新证据。',
+ need:'先明确研究问题和数据截止时间，再分解并行查询。每个观点关联证据，保留不同轮次的判断，便于复核差异。',
+ flow:['研究规划|确定范围','并行查询|记录来源时间','证据归纳|对照不同口径','报告|关联观点和风险'],
+ design:'用研究任务编号串联会话和工具调用。将证据记录与观点分开，观点引用证据编号。恢复会话时保留已完成任务，重新检查时效敏感的数据。',
+ trade:'一次性生成报告更简单，却难定位数据与结论的对应关系。保存结构化中间结果便于复查，同时增加版本管理和存储成本。',
+ value:'简历记录的是 86 个评测案例。分别检查工具参数、来源完整度、结论可追溯性和异常恢复。没有通过数时不能给出通过率。',
+ test:'同一个指标出现两个数值',answer:'先统一报告期、币种、单位和数据截止时间。口径仍有差异时并列保留两条来源，说明哪些观点暂时不能确定。',
+ q:['为什么证据与观点需要分开存储？','一条证据可能支持多个观点。同一观点也可能被新证据修正。分开后可以检查哪些结论受到更新影响。','旧数据修订后要覆盖历史报告吗？','保存当时使用的证据版本，生成新版本并标注变化。这样能同时复现旧结论和解释新判断。']
+})
+topics.push(
+['工具接入与权限','模型知道工具名字后，谁决定它能否执行？','注册描述能做什么，参数校验确认请求格式，服务端授权决定谁能对哪些对象操作。Skill 组织任务步骤，不能替代授权。','在店铺 A 请求店铺 B 的订单时，服务端应拒绝越界查询。隐藏按钮只能改善交互。',[0,1,2,3]],
+['任务编排与恢复','一次失败后，从哪里继续？','先区分前端连接、后台任务和外部操作。检查点保存完成的步骤和输入版本，恢复前确认输入、权限和外部动作的状态。','通知超时可能是发送成功后响应丢失。先用业务编号核对，再决定是否重试。',[0,1,2,3,4]],
+['评测与追踪','如何知道错误出在哪一步？','把测试输入、预期答案、执行过程和最终输出关联起来。先判断数据有没有找到，再判断模型有没有正确使用。','找回三条关键事实中的两条，单题覆盖率为 2/3。若按题平均，每道题权重相同；按事实汇总时，事实多的题权重更大。',[0,2,3,4]])
+const context=[
+ ['中科闻歌面向企业和政府提供数据分析与决策支持。区分使用销售系统的人和被分析的客户，是理解这段项目的第一步。','模型研发组的具体汇报关系未核实。以下以内部销售试用作为学习情境。',['销售|反馈痛点','产品|梳理需求','研发|实现与联调','业务代表|试用反馈']],
+ ['简历中的业务是 SaaS 电商。商家在工作台里查订单、看日报和补货提醒。店长关心货品是否需要关注，运营人员还要对比多家店的经营表现。','研发中心的实际组织和汇报关系未核实。课堂示例中，运营定义统计口径，数据服务提供只读接口，前端负责把结果与任务状态呈现给店长。',['运营|确认统计口径','服务研发|对齐订单字段','前端|联调工作台','店长|核对日报']],
+ ['简历对应研发效能场景。这里把研发和维护人员当作排障工具的使用者。他们需要快速缩小问题范围，并能回到原始材料复查。','技术研发部门的实际汇报关系未核实。课堂示例中，业务研发提供脱敏案例，平台研发维护执行环境，评测人员复核证据。',['业务研发|提交案例','平台研发|接入工具','评测人员|标注与复核','使用者|反馈遗漏']]
+]
+const deep=[
+ ['三个组件怎样配合？','教学分工可把 PostgreSQL 作为客户事实与版本的记录源，用 Mem0 召回跨会话偏好，用 WeKnora 查企业文档。合并时保留来源标识，不让偏好覆盖合同事实。','客户事实版本发生变化，旧检查点还能用吗？','复查依赖该事实的节点，重新执行受影响的分支。无关结果可以保留。'],
+ ['如何防止两家店共用同一份日报？','服务端按已授权店铺限定数据范围。缓存和任务键同时包含店铺、日期、口径和数据版本。','通知已发出但消费者没收到确认怎么办？','持久化业务发送编号并查询投递结果。下游不支持去重时要显式标记未知状态。'],
+ ['如何让工具配置热更新保持一致？','加载并校验新配置后整体切换，记录请求使用的版本。同一任务尽量使用同一份快照。','运行中的工具被移除怎么办？','调用前复查当前可用性，必要时停止并重新规划，记录实际生效的版本。'],
+ ['SSE 断线后怎样避免进度重复？','为事件分配单调递增的序号，客户端保存最后处理位置，重连时申请缺失事件并按序号去重。','服务端不再保留旧事件怎么办？','先获取最新任务快照与其序号，再订阅更晚的事件。'],
+ ['并行取数部分失败时怎样生成报告？','区分必需证据与补充材料。必需数据缺失时阻止依赖它的结论，标出缺口并重试失败分支。','如何验证恢复后的结果可复现？','保留数据截止时间、查询参数、证据版本与执行记录。对照相同输入检查关键字段和引用。']
+]
+const examples=[
+ '客户 A：计划签约 → 预算待批。保留历史计划，但用最新预算状态约束建议。',
+ '同一家店、同一营业日收到两次任务，复用同一版本结果。切换店铺后重新校验。',
+ '工具输出可折叠，证据编号要保留。摘要出现矛盾时能回到原始结果。',
+ '客户偏好可跨会话复用，但检索前必须限定租户；引用的知识还要核对文档版本。'
+]
+const compare=[examples,['用 MCP 描述客户查询能力，按任务加载 Skill。','SDK 注册订单工具，CLI 负责适配 Dubbo 数据服务。注册不等于已授权。','分组注册并热更新工具，关注多个实例生效的版本。','MCP 提供业务能力，角色和数据库行级规则限定可操作的范围。'],['检查点关心任务下一步从哪里开始。','日报与通知可各自重试，不需要重算整份日报。','记录调用过程能解释执行轨迹，未必具备中断恢复能力。','Worker 恢复后台任务，SSE 补发页面事件。','恢复会话后还要确认已有证据是否过期。'],['分别比较事实覆盖、指令用量与任务中位耗时。','', '区分入口定位、召回与端到端成功率。','追踪完整调用链，用规则、模型评判和人工复核分层检查。','86 是案例总数。检查引用有效性和工具执行结果时要另记通过数。']]
+const lab=[
+ ['选择一条新纪要，观察建议怎样变化。','预算已通过','核对采购时间与签约条件。预算批准仍不等于已经签约。','预算尚未审批'],
+ ['选择一个失败环节，判断重试范围。','生成报告失败','从生成任务重试，先检查是否已有可复用结果，不发送空报告。','仅通知失败'],
+ ['选择检索结果，判断下一步查哪里。','未召回正确资料','核对查询范围、索引版本与排序，再讨论答案生成。','已召回却答错'],
+ ['选择一个中断点，判断需要恢复什么。','后台进程退出','先核对任务所有权与已完成步骤，再由新的工作进程接续，避免重复审批。','页面断开连接'],
+ ['选择一种证据缺口，判断结论能否保留。','关键来源缺失','暂停依赖这条证据的观点，保留其他有出处的章节，列明待补材料。','数值彼此矛盾']
+]
+const snippets=[
+ ['过期结果处理','if (result.customerId !== current.customerId) return\nif (result.requestId !== current.requestId) return\nrender(result)','先后对同一客户发出两个请求。只核对客户编号仍会显示较早的问题，因此还要比较请求编号。此处只控制显示，服务端仍需独立鉴权。'],
+ ['日报唯一键','UNIQUE (shop_id, business_day, metric_version, batch_id)','唯一键各列应非空。消费者并发插入时只有一条任务能够建立。生成失败后还要按任务状态恢复，唯一约束本身不会重试。'],
+ ['追踪一次工具调用','trace.append({ taskId, step, toolVersion, evidenceId })','把证据编号保存在执行记录中。对话被压缩后，仍可按编号定位原始材料并检查是否适用。'],
+ ['重连后的事件去重','if (event.taskId !== activeTask) return\nif (event.seq <= lastSeq) return\nif (event.seq !== lastSeq + 1) return reloadSnapshot()\napply(event)\nlastSeq = event.seq','假设每个任务内事件序号连续。重复事件忽略，发现缺口就重新读取快照。后台执行与前端事件消费分别恢复。'],
+ ['保留证据版本','claim.sources.push({ evidenceId, revision, asOf })','每个观点保留来源编号、修订版本和数据截止日期。只有底层也保留历史版本，才能真正复查旧报告。']
+]
+const prompts=[
+ ['销售拜访前，为什么还要核对历史计划和最新纪要？','怎样让销售核实跟进建议的依据？'],
+ ['早高峰集中生成日报会给店长带来什么问题？','订单问答、日报和补货提醒应该共用一条执行链吗？'],
+ ['找到相似的故障文档，为什么还不能直接下结论？','如何分阶段判断排障系统哪里出错？'],
+ ['客户意向强烈，为什么仍不能直接承诺交期？','哪些分析可以并行，什么时候需要人工介入？'],
+ ['研究数据更新后，读者为什么难以复查旧观点？','怎样保留一个观点从提出到修正的证据？']
+]
+
+const $=s=>document.querySelector(s),main=$('main'),drawer=$('#drawer'),pal=$('#palette'),input=$('input')
+const url=s=>'#'+encodeURIComponent(s),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),clean=s=>s.replace(/^\d+_/,'')
+const paths={search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2 6 6 6',menu:'M3 5h18M3 12h18M3 19h18',cap:'M1 9l11-5 11 5-11 5zM5 11v6q7 5 14 0v-6m3-1v7',right:'M9 5l7 7-7 7',job:'M3 7h18v13H3zM8 7V4h8v3M3 12q9 3 18 0M12 12v3',mail:'M2 5h20v14H2zM2 6l10 8L22 6',tel:'M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5Q4 23 4 3Z',lang:'M2 5h12M8 2v3M4 8q2 6 8 8M12 5Q10 15 3 18m10 3 5-13 5 13m-8-4h6',prize:'M7 3h10v6a5 5 0 0 1-10 0zM7 5H3q0 7 5 7m9-7h4q0 7-5 7m-4 2v6m-4 1h8'}
+const icon=(n,w=18)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="${paths[n]}"/></svg>`
+const link=(k,t,c='')=>`<a href="${url(k)}" class="${c}">${t}</a>`
+const doc=(g,n)=>docs.find(d=>d.id.startsWith(g)&&d.name===n),work=(i,g='01')=>doc(g,cv.jobs[i].company),source=i=>doc('03',projects[i])
+const many=(a,f)=>a.map(f).join(''),items=p=>'<ul>'+many(p.items,x=>'<li>'+x+'</li>')+'</ul>'
+function art(){
+ let lines=''
+ for(let i=0;i<87;i++){
+ let a=i*Math.PI/87,r=1+.21*Math.cos(3*a)
+ lines+=`<ellipse cx="${199+40*Math.cos(2*a)}" cy="${145+21*Math.sin(2*a)}" rx="${143*r}" ry="${50+20*Math.sin(3*a)}" transform="rotate(${a*180/Math.PI-30} ${199+40*Math.cos(2*a)} ${145+21*Math.sin(2*a)})"/>`
+ }
+ return `<svg aria-hidden="true" class="art" viewBox="0 -54 410 404" stroke="#305be8" stroke-width="1.1" stroke-opacity=".76" fill="none">${lines}</svg>`
+}
+function resume(){
+return `<div class="wide"><div class="hero">${art()}<div class="kicker">PERSONAL RÉSUMÉ</div><h1>${cv.name}</h1><h3>${cv.job.replace('：','：<span>')}</span></h3><p aria-label="个人简介">${cv.intro}</p><div class="contact">${many(cv.contact,(s,i)=>'<span>'+icon(['tel','mail','lang','prize'][i],16)+s+'</span>')}</div></div>
+<div class="resume"><div class="sticky toc"></div><div><section><h2>教育经历</h2>${many(cv.edu,([u,m,t,r])=>`<div class="edu"><div class="mark">${icon('cap',24)}</div><b>${u}</b><span>${m}</span><time>${t}</time><em>${r}</em></div>`)}</section>
+<section><h2>实习经历</h2>${many(cv.jobs,(j,i)=>`<div class="entry"><div class="line"><div class="mark">${icon('job',22)}</div><h3>${link('job'+i,j.company)}</h3>${link('job'+i,'实习空间'+icon('right',14),'action')}<time>${j.date}</time></div><div class="position">${j.position}</div><p>${j.role}</p>${link('project'+i,j.title+icon('right'),'projectTitle')}<p>${j.desc}</p>${items(j)}</div>`)}</section>
+${many(cv.projects.slice(3),(p,i)=>`<section class="entry"><h2>${p.label}</h2>${link('project'+(i+3),p.title+icon('right'),'projectTitle')}<div class="meta">${p.extra}</div><p>${p.desc}</p>${items(p)}</section>`)}
+<section><h2>专业技能</h2>${cv.skills}</section></div></div></div>`
+}
+let key='',stars=[]
+try{stars=JSON.parse(localStorage.getItem('stars')||'[]').map(x=>typeof x==='string'?{k:x,t:docs.find(d=>d.id===x)?.name||x}:x).filter(x=>x?.k&&x.t)}catch{}
+const groups=[...new Set(docs.map(x=>x.group))].sort()
+const tree=()=>`<div class="tree sticky">${link('','返回简历')}<small>实习空间</small>${many(cv.jobs,(j,i)=>link('job'+i,j.company))}<small>项目空间</small>${many(projects,(p,i)=>link('project'+i,p))}<small>技术专题</small>${many(topics,(t,i)=>link('topic'+i,t[0]))}<small>学习资料</small>${link('library','全部笔记 · '+docs.length)}${link('stars','我的收藏 · '+stars.length)}${many(groups,g=>`<details ${key.startsWith(g+'/')?'open':''}><summary>${clean(g)}</summary>${many(docs.filter(d=>d.group===g),d=>link(d.id,esc(d.name)))}</details>`)}</div>`
+function job(i){
+const j=cv.jobs[i]
+return `<div class="kicker">实习空间　/　${j.date}</div><h1>${j.company}</h1><p class="lead">${j.position}</p><h2>公司与客户</h2><p>${context[i][0]}</p>${link(work(i,'02').id,i?'公司研究提纲':'公司研究 · 产品体系、客户与交付'+icon('right'),'action')}
+<h2>岗位与协作</h2><p>${j.role}</p><p>${context[i][1]}</p>${steps(context[i][2])}<small>教学示例 · 协作流程不代表实际汇报关系</small><p>${link(work(i).id,(i?'岗位核对清单':'阅读销售拜访前准备案例')+icon('right'))}</p>
+<h2>参与项目</h2><h3>${link('project'+i,j.title)}</h3><p>${j.desc}</p>${link('project'+i,'进入项目空间','primary')}`
+}
+function steps(flow){return '<div class="steps">'+flow.map(s=>'<div><b>'+s.split('|')[0]+'</b><span>'+s.split('|')[1]+'</span></div>').join(icon('right'))+'</div>'}
+function questions(i){
+ const l=lessons[i],q=l.q
+ return [['基础问题',q[0],q[1],q[2],q[3]],['业务问题',prompts[i][0],l.pain,l.test+'，应该怎样处理？',l.answer],['项目问题',prompts[i][1],l.need,'用什么证据说明方案有价值？',l.value],['技术深挖',...deep[i]]]
+}
+function qa(q){return `<details><summary>${q[1]}</summary><p>${q[2]}</p><details><summary>继续追问 · ${q[3]}</summary><p>${q[4]}</p></details></details>`}
+function project(i,exam=false,n=0){
+ const l=lessons[i],j=cv.projects[i],qs=questions(i)
+ let top=`<div class="kicker">${j.company||j.label}　/　项目空间</div><h1>${j.title}</h1><div class="mode">${link('project'+i,'学习模式',exam?'':'active')}${link('quiz'+i+'-0','面试模式',exam?'active':'')}</div>`
+ if(exam){
+ let q=qs[n]
+ return top+`<h2>${q[0]}　·　${n+1} / ${qs.length}</h2><h3>${q[1]}</h3><p class="meta">先尝试独立回答，再对照教学参考。</p><details><summary>查看参考回答</summary><p>${q[2]}</p><details><summary>深度追问 · ${q[3]}</summary><p>${q[4]}</p></details></details><div class="buttons">${n?link('quiz'+i+'-'+(n-1),'上一题'):''}${n<3?link('quiz'+i+'-'+(n+1),'下一题','primary'):link('project'+i,'完成练习，返回项目','primary')}</div>`
+ }
+ return top+`<p class="lead">${j.desc}</p><small>简历原文　·　下方方案为教学推演，实际分工见个人贡献。</small>
+ <h2>业务背景与痛点</h2><p>${l.pain}</p><h2>需求与解决方案</h2><p>${l.need}</p>
+ <h2>整体架构与模块</h2>${steps(l.flow)}<h2>技术设计与实现</h2><p>${l.design}</p><details><summary>实现示例 · ${snippets[i][0]}</summary><small>教学片段，不代表项目源码</small><pre><code>${esc(snippets[i][1])}</code></pre><p>${snippets[i][2]}</p></details>
+ ${many(topics,(t,k)=>t[4].includes(i)?link('topic'+k,'专题 · '+t[0]+icon('right',14),'action')+'　':'')}
+ <h2>业务流程与系统交互</h2><div class="lab"><b>${lab[i][0]}</b><div class="buttons"><button data-case="1">${lab[i][1]}</button><button data-case="0">${lab[i][3]}</button></div><div aria-live="polite" id="result"></div></div>
+ <h2>技术选型与取舍</h2><p>${l.trade}</p><h2>落地与验证</h2><p>${l.value}</p>
+ <h2>个人职责与贡献</h2><small>简历原文</small>${items(j)}${link(source(i).id,'查看项目原始笔记与待核实项')}
+ <h2>面试问答与追问</h2>${many(qs,q=>'<small>'+q[0]+'</small>'+qa(q))}${link('quiz'+i+'-0','开始面试练习','next')}`
+}
+function topic(i){const [name,q,why,ex,ids]=topics[i];return `<div class="kicker">技术专题</div><h1>${name}</h1><h2>${q}</h2><p>${why}</p><blockquote>${ex}</blockquote><h2>项目对照</h2>${many(ids,k=>`<h3>${link('project'+k,projects[k])}</h3><p>${compare[i][k]}</p>${link('quiz'+k+'-'+(i===3?2:3),'练习相关问题','action')}`)}`}
 mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',fontFamily:'system-ui'})
-function render(){
- let key=decodeURIComponent(location.hash.slice(1)),d=docs.find(x=>x.id===key),q=query.value.trim().toLowerCase()
- $('#stats').textContent=(groups.length-1)+' 个模块 · '+docs.length+' 篇笔记'
- $('nav').innerHTML=['','收藏',...groups].map((g,i)=>(i===2?'<p>知识库</p>':'')+'<a class="'+(!q&&(d?d.group:key)===g?'on':'')+'" href="'+url(g)+'">'+icon(i)+esc(clean(g)||'学习总览')+(i?'<small>'+(i===1?saved.size:items(g).length)+'</small>':'')+'</a>').join('')
- if(q||key&&!d){
- let hits=q?docs.filter(x=>(x.id+x.html.replace(/<[^>]*>/g,'')).toLowerCase().includes(q)):key==='收藏'?docs.filter(x=>saved.has(x.id)):items(key)
- box.innerHTML='<h2>'+(q?'搜索结果':esc(clean(key)))+' · '+hits.length+'</h2><div class="list">'+(hits.map(x=>link(x,true)).join('')||(q?'换个关键词试试':key==='收藏'?'打开笔记，点击「收藏」即可添加。':'暂无笔记'))+'</div>';return
- }
- if(!d){
- let art=Array.from({length:3},(_,i)=>'<g transform="translate(0 '+(90-i*43)+')"><path d="M50 95L205 21 360 95 205 169Z" fill="'+['#203ebb','#639efa','#edf6ff'][i]+'" stroke="#b7e5ff" stroke-width="2"/><path d="M50 95v12l155 74 155-74V95l-155 74Z" fill="#99c9ff" opacity=".7"/></g>').join('')
- box.innerHTML=(focusDoc?'<div class="hero"><svg viewBox="0 0 420 290">'+art+'<path d="M128 90l75-36 21 10-75 36zm35 17 75-36 13 6-75 36zm27 13 48-23 13 6-48 23z" fill="#4269e8"/></svg><span>专题研读　/　公司研究</span><h1>北京中科闻歌</h1><p>从决策 AI 产品体系到销售 Agent 的实际应用</p><a href="'+url(focusDoc.id)+'">阅读研究笔记</a></div>':'')+'<h2>全部笔记</h2><div class="grid">'+groups.map((g,i)=>'<div class="card" style="--ink:'+['#4161cf','#098578','#8353cc','#c46621','#2169b4','#ba4671','#167886','#516480'][i%8]+';--bg:color-mix(in srgb,var(--ink) 10%,white)"><div class="row">'+icon(i+2)+'<a href="'+url(g)+'">'+esc(clean(g))+'</a><small>'+items(g).length+' 篇</small></div>'+items(g).map(x=>link(x)).join('')+'</div>').join('')+'</div>';return
- }
- box.innerHTML='<div class="row"><a href="'+url(d.group)+'">'+esc(clean(d.group))+'</a><button id="star">'+(saved.has(key)?'★ 已收藏':'☆ 收藏')+'</button></div><article>'+DOMPurify.sanitize(d.html)+'</article>'
- $('#star').onclick=()=>{saved.has(key)?saved.delete(key):saved.add(key);try{localStorage.setItem('stars',JSON.stringify([...saved]))}catch{}render()}
- const a=$('article'),toc=document.createElement('details');toc.innerHTML='<summary>本文目录</summary>'
- a.querySelectorAll('h2').forEach(h=>{let b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>{toc.open=false;h.scrollIntoView()};toc.append(b)})
- if(toc.children.length>1)(a.querySelector('h1')||a.firstElementChild).after(toc)
+function enhance(a,d){
  a.querySelectorAll('table').forEach(t=>{let w=document.createElement('div');w.className='scroll';t.before(w);w.append(t)})
- a.querySelectorAll('a').forEach(l=>{
- let href=l.getAttribute('href')||'',u=new URL(href,'https://notes.invalid/'+d.id),p=decodeURIComponent(u.pathname.slice(1)).replace(/\/$/,'')
+ a.querySelectorAll('a[href]').forEach(l=>{
+ let href=l.getAttribute('href')
+ if(href.startsWith('#'))return
+ let u=new URL(href,'https://notes.invalid/'+(d?.id||'')),p=decodeURIComponent(u.pathname.slice(1)).replace(/\/$/,'')
  if(u.hostname==='notes.invalid'){
  if(docs.some(x=>x.id===p)){l.href=url(p);return}
  let r=Object.keys(repos).find(k=>p===k||p.startsWith(k+'/'))
  if(!r){l.removeAttribute('href');l.append('（本地文件）');return}
- l.href=(p===r?repos[r]:repos[r].replace('/tree/','/blob/')+p.slice(r.length))
+ l.href=p===r?repos[r]:repos[r].replace('/tree/','/blob/')+p.slice(r.length)
  }
  l.target='_blank';l.rel='noopener noreferrer'
  })
  a.querySelectorAll('pre code.language-mermaid').forEach(async c=>{let w=document.createElement('div');w.className='diagram';w.textContent=c.textContent;c.parentNode.replaceWith(w);try{await mermaid.run({nodes:[w]})}catch{w.textContent=c.textContent}})
 }
-function go(){query.value='';closeNav();render();scrollTo(0,0)}
-window.onhashchange=go;query.oninput=()=>{render();scrollTo(0,0)}
-document.onclick=e=>{let a=e.target.closest('a');if(a?.getAttribute('href')===location.hash||a?.getAttribute('href')==='#'&&!location.hash)go()}
+function list(ds){return '<div class="list">'+many(ds,d=>link(d.id,clean(d.group)+'　'+esc(d.name)))+'</div>'}
+function render(){
+ key=decodeURIComponent(location.hash.slice(1));drawer.close();pal.close()
+ let d=docs.find(x=>x.id===key),m=key.match(/^(job|project|quiz|topic)(\d)(?:-([0-3]))?$/),i=Number(m?.[2]),type=m?.[1],page='',crumb=''
+ if(d){page=DOMPurify.sanitize(d.html);if(!/<h1[ >]/i.test(page))page='<h1>'+esc(d.name)+'</h1>'+page;const k=cv.jobs.findIndex(j=>j.company===d.name),p=projects.indexOf(d.name);crumb=k>=0?link('job'+k,d.name):p>=0?link('project'+p,projects[p]):link('library',clean(d.group))}
+ else if(type==='job'&&cv.jobs[i]){page=job(i);crumb='实习空间'}
+ else if(['project','quiz'].includes(type)&&projects[i]){page=lessons[i]?project(i,type==='quiz',Number(m[3]||0)):source(i).html;crumb=i<3?link('job'+i,cv.jobs[i].company):'项目空间'}
+ else if(type==='topic'&&topics[i]){page=topic(i);crumb='技术专题'}
+ else if(key==='stars'){page='<h1>我的收藏</h1>'+ (stars.length?'<div class="list">'+many(stars,s=>link(s.k,esc(s.t)))+'</div>':'<p>在学习页点击收藏，即可保存在此浏览器。</p>')}
+ else if(key){page='<h1>学习资料</h1>'+many(groups,g=>'<h2>'+clean(g)+'</h2>'+list(docs.filter(x=>x.group===g)))}
+ $('nav').innerHTML=link('','个人简历')+link('library','知识库')+link('stars','收藏')
+ main.innerHTML=key?`<div class="layout">${tree()}<article><div class="crumb">${link('','简历')} / ${crumb||'学习资料'}<button id="star">${stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏'}</button></div>${page}</article><div class="sticky toc"></div></div>`:resume()
+ enhance(main,d)
+ main.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>{
+ main.querySelectorAll('[data-case]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',x===b)})
+ $('#result').textContent=Number(b.dataset.case)?lab[i][2]:lessons[i].answer
+ })
+ document.title=$('h1').textContent+' · 简历研习'
+ let heads=[...main.querySelectorAll('h2')]
+ $('.toc').innerHTML=heads.length?'<small>'+(key?'本页目录':'简历目录')+'</small>'+many(heads,(h,k)=>'<button data-jump="'+k+'">'+esc(h.textContent)+'</button>'):''
+ drawer.innerHTML='<button onclick="this.closest(\'dialog\').close()">关闭目录</button>'+$('.toc').outerHTML+tree()
+ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{drawer.close();heads[b.dataset.jump].scrollIntoView()})
+ document.querySelectorAll('nav a,.tree a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===url(type==='quiz'?'project'+i:key)))
+ if(key==='stars'||key==='library')$('#star').remove();if($('#star'))$('#star').onclick=()=>{stars=stars.filter(s=>s?.k);stars=stars.some(s=>s.k===key)?stars.filter(s=>s.k!==key):[...stars,{k:key,t:$('h1').textContent}];try{localStorage.setItem('stars',JSON.stringify(stars))}catch{}$('#star').textContent=stars.some(x=>x.k===key)?'★ 已收藏':'☆ 收藏';document.querySelectorAll('.tree a[href="#stars"]').forEach(a=>a.textContent='我的收藏 · '+stars.length)}
+ window.onscroll=()=>{let n=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-3?heads.length-1:Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<120));document.querySelectorAll('[data-jump]').forEach(b=>b.classList.toggle('active',Number(b.dataset.jump)===n))}
+ scrollTo(0,0);onscroll()
+}
+const index=[['','个人简历','首页',cv.intro+cv.skills],...cv.jobs.map((j,i)=>['job'+i,j.company,'实习',j.role]),...cv.projects.map((p,i)=>['project'+i,p.title,'项目',JSON.stringify([p,lessons[i]])]),...topics.map((t,i)=>['topic'+i,t[0],'专题',t.join(' ')]),...lessons.flatMap((_,i)=>questions(i).map((q,n)=>['quiz'+i+'-'+n,q[1],projects[i].slice(0,5),q.join(' ')])),...docs.map(d=>[d.id,d.name,clean(d.group),d.html])]
+let pick=0
+function filter(){let q=input.value.trim().toLowerCase();pick=0;let hits=index.filter(x=>x.slice(1).join(' ').replace(/<[^>]+>/g,'').toLowerCase().includes(q)).sort((a,b)=>Number(b[1].toLowerCase().includes(q))-Number(a[1].toLowerCase().includes(q)))
+ $('#hits').innerHTML=many(hits,([k,t,g],i)=>link(k,esc(t)+'<small>'+esc(g)+'</small>',i?'':'pick'))||'未找到匹配内容';$('#hits').scrollTop=0}
+$('#search').innerHTML=icon('search')+'<span>搜索</span><kbd>Ctrl K</kbd>';$('#menu').innerHTML=icon('menu',22)
+$('#menu').onclick=()=>drawer.showModal()
+$('#search').onclick=()=>{drawer.close();pal.showModal();input.value='';filter();input.focus()}
+input.oninput=filter
+document.onkeydown=e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#search').click()}
+ if(!pal.open||e.target!==input)return
+ let a=[...$('#hits').querySelectorAll('a')]
+ if(!a.length)return
+ if(e.key==='Enter'){e.preventDefault();a[pick].click()}
+ if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();a[pick].className='';pick=(pick+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a[pick].className='pick';a[pick].scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a){drawer.close();pal.close();if(a.getAttribute('href')===url(key))scrollTo(0,0)}})
+window.onhashchange=render
 render()
-</script></html>
+</script></body></html>
